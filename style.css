@@ -1272,26 +1272,7 @@ ul {
     flex: 1;
 }
 
-.quick-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
 
-.quick-action {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border: none;
-    background: transparent;
-    color: var(--green-900);
-    font: inherit;
-    cursor: pointer;
-}
-
-.quick-action i {
-    font-size: 18px;
-}
 
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 1250px) {
