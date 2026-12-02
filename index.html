@@ -546,9 +546,15 @@
         </div>
     </div>
 </div>
+<!-- ==========================================================================
+     LOG NEW TICKET AND OTHER POP-UP FORMS
 
- <!-- log New Ticket POP-UP FORMS -->
-   
+     Each pop-up is opened by a button whose popovertarget matches its id.
+     (Record Payment -> paymentPop, Add Tenant -> tenantPop,
+     Add Caretaker -> caretakerPop, Log New Ticket -> ticketPop).
+
+     They stay hidden until opened and can be closed using their close controls.
+     ========================================================================== -->
 <div id="ticketPop" popover class="modal" aria-labelledby="tkTitle">
     <form class="modal-form" action="#">
         <div class="modal-head">
