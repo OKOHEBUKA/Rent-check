@@ -1,6 +1,4 @@
-/* ==========================================================================
-   RentCheck | Proptech Command  -  dashboard styles
-   ========================================================================== */
+/* RentCheck | Proptech Command  -  dashboard styles*/
 
 :root {
     --bg: #eaf2ec;
@@ -56,10 +54,10 @@ ul {
     outline-offset: 2px;
 }
 
-/* ===================== LAYOUT ===================== */
+/*  LAYOUT  */
 .app {
     display: grid;
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 270px minmax(0, 1fr);
     min-height: 100vh;
 }
 
@@ -68,10 +66,10 @@ ul {
     width: 100%;
     max-width: 1240px;
     margin: 0 auto;
-    padding: 28px clamp(16px, 3vw, 48px) 40px;
+    padding: 28px clamp(16px, 3vw, 30px) 40px;
 }
 
-/* ===================== SIDEBAR ===================== */
+/* SIDEBAR  */
 .sidebar {
     position: sticky;
     top: 0;
@@ -143,6 +141,7 @@ ul {
     flex-direction: column;
     gap: 14px;
     flex: 1;
+    
 }
 .nav-item {
     display: flex;
@@ -155,6 +154,8 @@ ul {
     font-weight: 600;
     color: #fff;
     transition: background 0.2s;
+    background: none;
+    border: none;
 }
 .nav-item i {
     font-size: 22px;
@@ -164,8 +165,19 @@ ul {
     background: rgba(255, 255, 255, 0.08);
 }
 .nav-item.active {
-    background: rgba(110, 145, 102, 0.49);
+    background: #029a46;
+    color: #ffffff;
+    font-weight: 600;
 }
+
+.nav-item.active i {
+    color: #ffffff;
+}
+
+.nav-item.active:hover {
+    background: #027d3a;
+}
+
 .nav-label {
     flex: 1;
     line-height: 1.2;
@@ -247,14 +259,18 @@ ul {
     cursor: pointer;
 }
 
-/* ===================== TOP BAR ===================== */
+/* TOP BAR */
+
 .topbar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
     margin-bottom: 26px;
 }
+
 .icon-btn {
     position: relative;
     display: grid;
@@ -436,12 +452,12 @@ ul {
     color: var(--green-700);
 }
 
-/* ===================== HERO ===================== */
+/* HERO */
 .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
     align-items: center;
-    gap: 24px;
+    gap: 20px;
     background: linear-gradient(90deg, #173f35, #155b4a);
     border-radius: 8px;
     padding: 28px 32px;
@@ -449,7 +465,7 @@ ul {
     margin-bottom: 40px;
 }
 .hero h1 {
-    font-size: clamp(22px, 2.4vw, 30px);
+    font-size: clamp(22px, 2.4vw, 26px);
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 14px;
@@ -497,7 +513,8 @@ ul {
     color: #a8fdce;
 }
 
-/* ===================== KPI CARDS ===================== */
+/* KPI CARDS */
+
 .kpis {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -520,6 +537,7 @@ ul {
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(23, 63, 53, 0.1);
 }
+
 .kpi-top {
     display: flex;
     justify-content: space-between;
@@ -562,6 +580,26 @@ ul {
     font-weight: 500;
     letter-spacing: 0.3px;
 }
+/* Make the first three KPI cards clickable */
+.kpi {
+    position: relative;
+}
+
+.kpi-click-area {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+}
+
+.kpi:has(.kpi-click-area):hover {
+    cursor: pointer;
+}
+
+.kpi-click-area:focus-visible {
+    outline: 2px solid #029a46;
+    outline-offset: 3px;
+}
 .pill {
     padding: 3px 7px;
     border-radius: 10px;
@@ -589,8 +627,8 @@ ul {
 /* ===================== CARD BOARD ===================== */
 .board {
     display: grid;
-    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-    gap: 32px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 20px;
     align-items: start;
 }
 .card {
@@ -964,11 +1002,14 @@ ul {
 
 /* ----- table ----- */
 .table-wrap {
+    width: 100%;
+    min-width: 0;
     overflow-x: auto;
 }
+
 .txn {
     width: 100%;
-    min-width: 540px;
+    min-width: 450px;
     border-collapse: collapse;
 }
 .txn th {
@@ -1040,7 +1081,7 @@ ul {
     align-items: center;
     justify-content: center;
     padding: 3px 8px;
-    margin-right: 10px;
+    /* margin-right: 10px; */
     border-radius: 4px;
     font-size: 10px;
     white-space: nowrap;
@@ -1194,13 +1235,13 @@ ul {
     background: rgba(0, 255, 114, 0.59);
 }
 
-/* ===================== MODALS + TOAST ===================== */
+/* MODALS + TOAST  */
 .modal {
     color: var(--ink);
     margin: auto;
     width: 92%;
     max-width: 380px;
-    padding: 26px;
+    padding: 30px;
     border: none;
     border-radius: 18px;
     background: #fff;
@@ -1218,6 +1259,12 @@ ul {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #D9D9D9;
+}
+.modal-head i{
+    font-size: 27px;
+    
 }
 .modal-x {
     display: grid;
@@ -1234,9 +1281,9 @@ ul {
     background: #eaf2ec;
 }
 .modal-form h3 {
-    font-size: 18px;
+    font-size: 24px;
     font-weight: 600;
-    color: var(--green-900);
+    color: #000000;
 }
 .modal-form label {
     display: flex;
@@ -1272,8 +1319,6 @@ ul {
     flex: 1;
 }
 
-
-
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 1250px) {
     .app {
@@ -1285,6 +1330,12 @@ ul {
         left: 0;
         width: 260px;
         max-width: 85%;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+
         transform: translateX(-100%);
         transition: transform 0.3s;
         z-index: 100;
@@ -1313,6 +1364,10 @@ ul {
         grid-template-columns: minmax(0, 1fr);
         gap: 24px;
     }
+}
+
+body:has(.sidebar.open) {
+    overflow: hidden;
 }
 
 @media (max-width: 900px) {
@@ -1387,4 +1442,938 @@ ul {
         justify-content: center;
     }
 }
+
+
+        /*=================================================================================================
+       !                   SECTION FOR ALL THE POPS. WE ARE MAINTAINING THE STYLE.CSS NOT TAILWIND        !
+       ==================================================================================================== */
+
+
+/* RECORD PAYMENT POPUP */
+.payment-modal {
+    width: 650px;
+    max-width: calc(100vw - 32px);
+    height: 500px;
+    max-height: calc(100vh - 32px);
+    padding: 24px 28px;
+    border-radius: 25px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.payment-form .modal-head {
+    padding-bottom: 12px;
+}
+
+.paymentTitle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 21px;
+}
+
+.payment-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.payment-form .full-width {
+    width: 100%;
+}
+
+.payment-form label {
+    font-size: 12px;
+    gap: 4px;
+}
+
+.payment-form input,
+.payment-form select {
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 10px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.payment-notice {
+    padding: 12px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #20770D;
+    background-color: #E5FDE7;
+    border: 1px solid #155B4A;
+    border-radius: 10px;
+}
+
+.payment-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.cancel-payment,
+.post-payment {
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-payment {
+    font-family: 'poppins';
+    color: #000;
+    border: none;
+    background: none;
+    font-size: 12px;
+}
+
+.post-payment {
+    background: #0B4023;
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    font-size: 12px;
+}
+
+
+
+/* =========================================================
+   RENTCHECK | INVITE CARETAKER POPUP
+   ========================================================= */
+
+
+/* ===================== MAIN POPUP ===================== */
+
+.caretaker-modal {
+    width: 650px;
+    max-width: calc(100vw - 32px);
+    height: min(600px, calc(100dvh - 32px));
+    max-height: calc(100dvh - 32px);
+
+    padding: 12px 18px;
+    margin: auto;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #fff;
+    color: var(--ink);
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.caretaker-modal::backdrop {
+    background: rgba(7, 30, 24, 0.55);
+}
+
+
+/* ===================== FORM ===================== */
+
+.caretaker-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    box-sizing: border-box;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* ===================== HEADER ===================== */
+
+.caretaker-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+
+    flex-shrink: 0;
+
+    padding-bottom: 10px;
+    border-bottom: 3px solid #e1e8e3;
+}
+
+.caretaker-modal-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.caretaker-modal-icon {
+    width: 30px;
+    height: 30px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 8px;
+    background: #eaf2ec;
+    color: var(--green-800);
+}
+
+.caretaker-modal-icon i {
+    font-size: 17px;
+}
+
+.caretaker-modal-heading h3 {
+    margin: 0;
+
+    color: var(--green-900);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.caretaker-modal-heading p {
+    margin-top: 2px;
+
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.2;
+}
+
+.caretaker-modal .modal-x {
+    flex-shrink: 0;
+}
+
+
+/* ===================== LABELS ===================== */
+
+.caretaker-form label:not(.caretaker-permission) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.caretaker-form .full-width {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ===================== INPUTS AND SELECTS ===================== */
+
+.caretaker-form input:not([type="checkbox"]),
+.caretaker-form select {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: 36px;
+
+    min-width: 0;
+
+    padding: 0 8px;
+
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+
+    outline: none;
+
+    background: #fff;
+    color: var(--ink);
+
+    font-family: inherit;
+    font-size: 12px;
+
+    box-sizing: border-box;
+}
+
+.caretaker-form input:focus,
+.caretaker-form select:focus {
+    border-color: var(--green-800);
+    box-shadow: 0 0 0 1px rgba(21, 91, 74, 0.1);
+}
+
+.caretaker-form input::placeholder {
+    color: #a0aaa4;
+    font-size: 11px;
+}
+
+
+/* ===================== TWO-COLUMN ROWS ===================== */
+
+.caretaker-form-grid {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* ===================== PERMISSIONS ===================== */
+
+.caretaker-permissions {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.caretaker-permission-heading {
+    margin: 0;
+
+    color: var(--green-900);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ===================== PERMISSION ROWS ===================== */
+
+.caretaker-form .caretaker-permission {
+    position: relative;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 4px 7px;
+
+    border: 1px solid #e2eae4;
+    border-radius: 6px;
+
+    background: #fbfdfb;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.caretaker-permission-text {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: 1px;
+}
+
+.caretaker-permission-text strong {
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.caretaker-permission-text small {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ===================== HIDE ORIGINAL CHECKBOX ===================== */
+
+.caretaker-permission input[type="checkbox"] {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ===================== CUSTOM TOGGLE ===================== */
+
+.caretaker-toggle {
+    position: relative;
+
+    display: block;
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 17px;
+
+    border-radius: 20px;
+
+    background: #cbd5ce;
+
+    transition: background 0.2s ease;
+}
+
+.caretaker-toggle::before {
+    content: "";
+
+    position: absolute;
+    top: 2px;
+    left: 2px;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    transition: transform 0.2s ease;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.caretaker-permission input[type="checkbox"]:checked + .caretaker-toggle {
+    background: var(--green-800);
+}
+
+.caretaker-permission input[type="checkbox"]:checked + .caretaker-toggle::before {
+    transform: translateX(13px);
+}
+
+.caretaker-permission input[type="checkbox"]:focus-visible + .caretaker-toggle {
+    outline: 2px solid var(--green-800);
+    outline-offset: 2px;
+}
+
+
+/* ===================== SAFETY NOTE ===================== */
+
+.caretaker-safety-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px 15px;
+
+    border: 2px solid #155B4A;
+    border-radius: 6px;
+
+    background: #eaf8ec;
+    color: #20770d;
+
+    box-sizing: border-box;
+}
+
+.caretaker-safety-note i {
+    flex-shrink: 0;
+
+    margin-top: 1px;
+
+    font-size: 11px;
+}
+
+.caretaker-safety-note p {
+    flex: 1;
+    min-width: 0;
+
+    margin: 0;
+
+    color: #356b3b;
+    font-size: 9px;
+    line-height: 1.2;
+
+    overflow-wrap: anywhere;
+}
+
+.caretaker-safety-note strong {
+    color: #205b29;
+    font-weight: 600;
+}
+
+
+/* ===================== ACTION BUTTONS ===================== */
+
+.caretaker-popup-actions {
+    position: sticky;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+
+    gap: 7px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: auto;
+    padding: 10px 0 2px;
+
+    background: #fff;
+}
+
+.caretaker-cancel,
+.caretaker-submit {
+    min-height: 34px;
+
+    padding: 0 12px;
+
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+    box-sizing: border-box;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.caretaker-cancel {
+    border: none;
+
+    background: transparent;
+    color: var(--ink);
+}
+
+.caretaker-cancel:hover {
+    background: #eaf2ec;
+}
+
+.caretaker-submit {
+    border: none;
+
+    background: var(--green-800);
+    color: #fff;
+}
+
+.caretaker-submit:hover {
+    background: var(--green-900);
+}
+
+.caretaker-submit:active,
+.caretaker-cancel:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    /* POPUP */
+
+    .caretaker-modal {
+        width: calc(100vw - 24px);
+        max-width: calc(100vw - 24px);
+
+        height: calc(100dvh - 24px);
+        max-height: calc(100dvh - 24px);
+
+        padding: 12px;
+
+        border-radius: 18px;
+    }
+
+
+    /* FORM */
+
+    .caretaker-form {
+        gap: 10px;
+    }
+
+
+    /* HEADER */
+
+    .caretaker-modal-head {
+        gap: 6px;
+        padding-bottom: 8px;
+    }
+
+    .caretaker-modal-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .caretaker-modal-heading h3 {
+        font-size: 16px;
+    }
+
+    .caretaker-modal-heading p {
+        font-size: 10px;
+    }
+
+
+    /* LABELS */
+
+    .caretaker-form label:not(.caretaker-permission) {
+        font-size: 12px;
+        gap: 6px;
+    }
+
+
+    /* INPUTS */
+
+    .caretaker-form input:not([type="checkbox"]),
+    .caretaker-form select {
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .caretaker-form input::placeholder {
+        font-size: 11px;
+    }
+
+
+    /* FORM GRID */
+
+    .caretaker-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+
+    /* PERMISSIONS */
+
+    .caretaker-permission-heading {
+        font-size: 13px;
+    }
+
+    .caretaker-form .caretaker-permission {
+        padding: 6px;
+    }
+
+    .caretaker-permission-text strong {
+        font-size: 11px;
+    }
+
+    .caretaker-permission-text small {
+        font-size: 9px;
+    }
+
+
+    /* SAFETY NOTE */
+
+    .caretaker-safety-note {
+        padding: 7px 10px;
+    }
+
+    .caretaker-safety-note p {
+        font-size: 9px;
+    }
+
+
+    /* ACTION BUTTONS */
+
+    .caretaker-popup-actions {
+        gap: 7px;
+        padding-top: 10px;
+    }
+
+    .caretaker-cancel,
+    .caretaker-submit {
+        min-height: 36px;
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   ADD TENANT - ONBOARDING POPUP
+========================================= */
+
+.tenant-onboard-pop {
+    width: min(680px, calc(100% - 32px));
+    max-width: 680px;
+    max-height: calc(100dvh - 32px);
+    padding: 26px 28px;
+    margin: auto;
+    border: none;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #173f35;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.tenant-onboard-pop::backdrop {
+    background: rgba(15, 25, 20, 0.35);
+    backdrop-filter: blur(2px);
+}
+
+.tenant-onboard-form {
+    width: 100%;
+    min-width: 0;
+}
+
+/* HEADER */
+
+.tenant-onboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tenant-onboard-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.tenant-onboard-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #e4f2e6;
+    color: #029a46;
+    font-size: 23px;
+}
+
+.tenant-onboard-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+    color: #111d18;
+}
+
+.tenant-onboard-heading p {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #737b76;
+}
+
+.tenant-onboard-close {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #424b45;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.tenant-onboard-divider {
+    width: 100%;
+    height: 3px;
+    background: #d9dedb;
+    margin: 17px 0 21px;
+}
+
+/* FORM FIELDS */
+
+.tenant-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 20px;
+    margin-top: 23px;
+}
+
+.tenant-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.tenant-full-width {
+    width: 100%;
+}
+
+.tenant-form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #26352d;
+}
+
+.tenant-form-group input,
+.tenant-form-group select {
+    width: 100%;
+    height: 43px;
+    min-width: 0;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid #d1d6d2;
+    border-radius: 9px;
+    outline: none;
+    background: #f0f0f0;
+    color: #26352d;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.tenant-form-group input::placeholder {
+    color: #929994;
+}
+
+.tenant-form-group input:focus,
+.tenant-form-group select:focus {
+    border-color: #029a46;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(2, 154, 70, 0.09);
+}
+
+.tenant-form-group input[readonly] {
+    color: #929994;
+    cursor: not-allowed;
+}
+
+/* NOTICE */
+
+.tenant-onboard-notice {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 25px;
+    padding: 12px 16px;
+    border: 1px solid #8dc7a0;
+    border-radius: 9px;
+    background: #e8f9e9;
+}
+
+.tenant-notice-icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #b8e8c3;
+    color: #087d36;
+    font-size: 20px;
+}
+
+.tenant-onboard-notice p {
+    margin: 0;
+    color: #367443;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER BUTTONS */
+
+.tenant-onboard-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 23px;
+}
+
+.tenant-cancel-btn,
+.tenant-submit-btn {
+    min-height: 42px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 22px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tenant-cancel-btn {
+    background: transparent;
+    color: #17231c;
+}
+
+.tenant-cancel-btn:hover {
+    background: #f1f3f1;
+}
+
+.tenant-submit-btn {
+    background: #064b35;
+    color: #ffffff;
+}
+
+.tenant-submit-btn:hover {
+    background: #029a46;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .tenant-onboard-pop {
+        padding: 22px 18px;
+        border-radius: 18px;
+    }
+
+    .tenant-onboard-heading h2 {
+        font-size: 17px;
+    }
+
+    .tenant-onboard-heading p {
+        font-size: 11px;
+    }
+
+    .tenant-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 17px;
+        margin-top: 19px;
+    }
+
+    .tenant-onboard-notice {
+        align-items: flex-start;
+        padding: 11px;
+    }
+
+    .tenant-onboard-actions {
+        margin-top: 20px;
+    }
+}
+
 
