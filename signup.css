@@ -1,367 +1,681 @@
-*{
-    box-sizing: border-box;
-    padding:0;
-    margin:0;
-}
-.container{
-    width: 100%;
-    display: flex;
-}
-.landing-pg-container{
-    width:50%;
-    background:linear-gradient(160deg, #1b3f38 0%, #14574a 55%, #0b7a5a 100%);
-    padding:30px;
-    display:flex;
-    flex-direction:column;
-    gap:20px;
 
+/* =========================================================
+   1. GLOBAL RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
 }
-.logo{
-    width:241px;
-    height:161px;
+
+html {
+    scroll-behavior: smooth;
 }
-.text-container{
-    width:fit-content;
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background-color: #edf6f0;
+}
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   2. LANDING PAGE SECTION
+   ========================================================= */
+
+.landing-pg-container {
+    width: 50%;
+    min-width: 0;
+    background: linear-gradient(
+        160deg,
+        #1b3f38 0%,
+        #14574a 55%,
+        #0b7a5a 100%
+    );
+
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.logo {
+    width: 241px;
+    max-width: 100%;
+    height: 161px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.text-container {
+    width: fit-content;
+    max-width: 100%;
     background-color: rgba(255, 255, 255, 0.16);
-    color:white;
-    padding:6px 25px 6px 25px;
+    color: white;
+    padding: 6px 25px;
     border-radius: 19px;
 }
-.text-container p{
+
+.text-container p {
     font-family: 'Poppins', sans-serif;
-    font-size:15px;
-    font-weight:400;
-    line-height: 100%;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
 }
-h1{
-font-family: 'Poppins', sans-serif ;
-font-weight: 500;
-font-size: 40px;
-line-height: 100%;
-letter-spacing: 0%;
-color:white;
-}
-.landing-pg-container p{
-font-family: 'Poppins', sans-serif;
-font-weight: 400;
-font-style: Regular;
-font-size: 16px;
-line-height: 100%;
-letter-spacing: 0%;
-color:#CFFFC5;
-}
-.cards{
-    display:flex;
-    gap:10px;
-}
-.card-1{
-    background-color:rgba(93, 169, 127, 0.24);
-    border:1px  solid rgba(217, 217, 217, 0.3);
-    border-radius:16px;
-    padding: 30px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    width:275px;
-}
-.card-1 h2{
+
+.landing-pg-container h1 {
     font-family: 'Poppins', sans-serif;
     font-weight: 500;
-    font-style: Medium;
-    font-size: 11px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color:rgba(244, 162, 97, 1);
+    font-size: 40px;
+    line-height: 1.2;
+    color: white;
 }
-.card-1 ul{
-    display:flex;
-    flex-direction: column;
-    gap:10px;
-}
-.card-1 ul li{
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 11px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color:rgba(195, 212, 195, 1);
-}
-.card-2{
-    background-color:rgba(138, 255, 112, 0.13);
-    border:1px  solid rgba(217, 217, 217, 0.3);
-    border-radius:16px;
-    padding: 30px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    width:275px;
-}
-.card-2 h2{
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 11px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color:rgba(34, 239, 15, 1);
-}
-.card-2 ul{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-}
-.card-2 ul li{
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 11px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color:rgba(195, 212, 195, 1);
-}
-.border-line{
-    max-width:591px;
-    height:2px;
-    background-color:rgba(134, 134, 134, 1);
-}
-.card-header{
-    display:flex;
-    align-items:center;
-    gap:5px;
-}
-.login-container{
-    width:50%;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    background-color:#edf6f0;
-    gap:30px;
-    padding:30px;
-}
-.toggle-tabs{
-    width:100%;
-    height:59px;
-    background-color:rgba(255, 255, 255, 1);
-    display:flex;
-    justify-content:space-between;
-    padding:6px;
-    border-radius:21px;
-    align-items:center;
-    margin-top: 30px;
-}
-.sign-in-btn{
-    border:none;
-    width:50%;
-    height:43px;
-    background-color: white;
-    /* NEW: this is now a link, so it needs its own centring, font and colour (the old ".sign-in-btn a" rule is no longer needed) */
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-family: 'Poppins', sans-serif;
-    font-size:14px;
-    text-decoration:none;
-    color:rgba(34, 45, 39, 1);
-    cursor:pointer;
-}
-.new-acc-btn{
-    border:none;
-    width:50%;
-    height:43px;
-    border-radius:21px;
-    background-color:rgba(2, 154, 70, 0.05);
-    border:1px  solid rgba(34, 45, 39, 0.3);
-    /* NEW: same font as the other tab */
-    font-family: 'Poppins', sans-serif;
-    font-size:14px;
-    color:rgba(34, 45, 39, 1);
-}
-.login-form{
-    width:100%;
-    min-height: 490px;
-    background-color:rgba(255, 255, 255, 1);
-    border-radius:29px;
-    border: 1px solid rgba(34, 45, 39, 0.3);
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:30px;
-    padding:30px;
-}
-.login-form h2{
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 22px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color:rgba(34, 45, 39, 1);
-    align-self: flex-start;
-    padding-top: 30px;
-    margin-bottom: -20px;
-}
-.login-form p{
+
+.landing-pg-container > p {
     font-family: 'Poppins', sans-serif;
     font-weight: 400;
-    font-style: Regular;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color:rgba(34, 45, 39, 1);
-    align-self: flex-start;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #CFFFC5;
 }
-.login-form  h4{
-    font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color:rgba(34, 45, 39, 1);
-    align-self: flex-start;
-    padding-top: 20px;
-}
-/* FIXED: the old rules "#password, #email, :focus" (note the comma before :focus) removed the focus outline from EVERY element on the page,
-   and "#email, #password :focus" never matched the inputs. Now only our own input boxes lose the default outline (they get a green border instead, see below) */
-#fullName:focus, #estateTitle:focus, #email:focus, #password:focus, #confirmPassword:focus{
-    outline:none;
-}
-#fullName, #estateTitle, #email, #password, #confirmPassword{
-    border:none;
-    width:100%;
-    height:100%;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color:rgba(34, 45, 39, 1);
-}
-.email-input, .password-input{
+
+
+/* =========================================================
+   3. LANDING PAGE CARDS
+   ========================================================= */
+
+.cards {
     width: 100%;
-    height: 59px;
-    background-color:rgba(255, 255, 255, 1);
-    border: 1px solid rgba(34, 45, 39, 0.3);
-    border-radius: 21px;
-    padding-left:20px;
-    position:relative;   /* NEW: lets the small error text sit just under the box */
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
 }
-/* NEW: password boxes hold the input AND the eye button side by side */
-.password-input{
-    display:flex;
-    align-items:center;
-    padding-right:15px;
-}
-#password, #confirmPassword{
-    flex:1;
-    min-width:0;
-}
-.eye-btn{
-    background:none;
-    border:none;
-    padding:0;
-    display:flex;
-    align-items:center;
-    flex-shrink:0;
-    cursor:pointer;
-}
-.eye-btn img{
-    width:24px;
-    height:24px;
-}
-/* NEW: focus, error message and error border */
-.email-input:focus-within, .password-input:focus-within{
-    border-color:rgba(2, 154, 70, 1);
-}
-.error-msg{
-    position:absolute;
-    top:100%;
-    left:20px;
-    margin-top:5px;
-    font-family: 'Poppins', sans-serif;
-    font-size:12px;
-    color:#d93025;
-}
-.email-input.input-error, .password-input.input-error{
-    border-color:#d93025;
-}
-.remember-forgot{
-    width:100%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-}
-.remember-forgot a{
-    color:black;
-    font-family: Poppins;
-font-weight: 500;
-font-style: Medium;
-font-size: 15px;
-}
-.remember-forgot label{
-    font-family: "Poppins", sans-serif;
-font-weight: 300;
-font-style: Light;
-font-size: 15px;
-line-height: 100%;
-letter-spacing: 0%;
-}
-#submitBtn{
-    width: 100%;
-    height: 59px;
-    background-color:rgba(23, 63, 53, 1);
-    border-radius: 21px;
-    border:none;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:10px;
-    font-family: Poppins;
-    font-weight: 300;
-    font-style: Light;
-    font-size: 20px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    color:white;
-    margin-bottom: 30px;
-    cursor:pointer;   /* NEW */
-}
-/* NEW: look while the form is "loading" */
-#submitBtn:disabled{
-    opacity:0.7;
-    cursor:wait;
-}
-@media(max-width:900px){
- .container{
+
+.card-1,
+.card-2 {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid rgba(217, 217, 217, 0.3);
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
     flex-direction: column;
- }
- .landing-pg-container{
-    width:100%;
-    padding:20px;
- }
- .login-container{
-    width:100%;
-    padding:20px;
- }
- .login-form{
-   width:70%;
- }
- .toggle-tabs{
-    width:70%;
- }
- .cards{
+    gap: 15px;
+}
+
+.card-1 {
+    background-color: rgba(93, 169, 127, 0.24);
+}
+
+.card-2 {
+    background-color: rgba(138, 255, 112, 0.13);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-header img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.card-1 h2,
+.card-2 h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.card-1 h2 {
+    color: rgba(244, 162, 97, 1);
+}
+
+.card-2 h2 {
+    color: rgba(34, 239, 15, 1);
+}
+
+.card-1 ul,
+.card-2 ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 16px;
+}
+
+.card-1 ul li,
+.card-2 ul li {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1.6;
+    color: rgba(195, 212, 195, 1);
+}
+
+.border-line {
+    width: 100%;
+    max-width: 591px;
+    height: 2px;
+    background-color: rgba(134, 134, 134, 1);
+}
+
+
+/* =========================================================
+   4. SIGNUP SECTION
+   ========================================================= */
+
+.login-container {
+    width: 50%;
+    min-width: 0;
+    display: flex;
     flex-direction: column;
     align-items: center;
-  }
-  .border-line{
-    display:none;
-  }
+    background-color: #edf6f0;
+    gap: 30px;
+    padding: 30px;
 }
-@media(max-width:630px){
-    .login-form{
-        width:100%;
+
+
+/* =========================================================
+   5. SIGN IN / CREATE ACCOUNT TABS
+   ========================================================= */
+
+.toggle-tabs {
+    width: 100%;
+    min-height: 59px;
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px;
+    border-radius: 21px;
+    margin-top: 30px;
+}
+
+.sign-in-btn,
+.new-acc-btn {
+    width: 50%;
+    min-height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sign-in-btn {
+    border: none;
+    background-color: white;
+    color: rgba(34, 45, 39, 1);
+}
+
+.new-acc-btn {
+    border: 1px solid rgba(34, 45, 39, 0.3);
+    border-radius: 21px;
+    background-color: rgba(2, 154, 70, 0.05);
+    color: rgba(34, 45, 39, 1);
+}
+
+
+/* =========================================================
+   6. SIGNUP FORM
+   ========================================================= */
+
+.login-form {
+    width: 100%;
+    min-height: 490px;
+    background-color: white;
+    border-radius: 29px;
+    border: 1px solid rgba(34, 45, 39, 0.3);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    padding: 30px;
+}
+
+.login-form h2 {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.4;
+    color: rgba(34, 45, 39, 1);
+
+    padding-top: 15px;
+    margin-bottom: -10px;
+}
+
+.login-form p {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(34, 45, 39, 1);
+}
+
+.login-form h4 {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(34, 45, 39, 1);
+    margin-bottom: -12px;
+}
+
+
+/* =========================================================
+   7. INPUT FIELDS
+   ========================================================= */
+
+#fullName,
+#estateTitle,
+#email,
+#password,
+#confirmPassword {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: rgba(34, 45, 39, 1);
+}
+
+#fullName:focus,
+#estateTitle:focus,
+#email:focus,
+#password:focus,
+#confirmPassword:focus {
+    outline: none;
+}
+
+#fullName::placeholder,
+#estateTitle::placeholder,
+#email::placeholder,
+#password::placeholder,
+#confirmPassword::placeholder {
+    color: #999;
+    opacity: 1;
+}
+
+.email-input,
+.password-input {
+    position: relative;
+    width: 100%;
+    height: 59px;
+    flex-shrink: 0;
+
+    background-color: white;
+    border: 1px solid rgba(34, 45, 39, 0.3);
+    border-radius: 21px;
+
+    padding-left: 20px;
+}
+
+.email-input {
+    display: flex;
+    align-items: center;
+    padding-right: 20px;
+}
+
+.password-input {
+    display: flex;
+    align-items: center;
+    padding-right: 15px;
+}
+
+#password,
+#confirmPassword {
+    flex: 1;
+}
+
+
+/* =========================================================
+   8. PASSWORD VISIBILITY BUTTON
+   ========================================================= */
+
+.eye-btn {
+    background: none;
+    border: none;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.eye-btn img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   9. INPUT FOCUS AND VALIDATION
+   ========================================================= */
+
+.email-input:focus-within,
+.password-input:focus-within {
+    border-color: rgba(2, 154, 70, 1);
+}
+
+.email-input.input-error,
+.password-input.input-error {
+    border-color: #d93025;
+}
+
+.error-msg {
+    position: absolute;
+    top: 100%;
+    left: 20px;
+
+    margin-top: 5px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    color: #d93025;
+}
+
+
+/* =========================================================
+   10. SUBMIT BUTTON
+   ========================================================= */
+
+#submitBtn {
+    width: 100%;
+    min-height: 59px;
+
+    background-color: rgba(23, 63, 53, 1);
+    border-radius: 21px;
+    border: none;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: white;
+
+    margin-top: 10px;
+    margin-bottom: 20px;
+
+    cursor: pointer;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+
+#submitBtn:hover {
+    background-color: #14574a;
+}
+
+#submitBtn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+
+/* =========================================================
+   11. TABLET RESPONSIVENESS
+   ========================================================= */
+
+@media screen and (max-width: 1100px) {
+
+    .landing-pg-container,
+    .login-container {
+        padding: 25px;
     }
+
+    .landing-pg-container h1 {
+        font-size: 34px;
+    }
+
+    .card-1,
+    .card-2 {
+        padding: 18px;
+    }
+
+    .login-form {
+        padding: 25px;
+    }
+
+}
+
+
+/* =========================================================
+   12. SMALL TABLETS AND LARGE PHONES
+   ========================================================= */
+
+@media screen and (max-width: 900px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .landing-pg-container,
+    .login-container {
+        width: 100%;
+    }
+
+    .landing-pg-container {
+        padding: 35px;
+    }
+
+    .landing-pg-container h1 {
+        font-size: 36px;
+        max-width: 650px;
+    }
+
+    .landing-pg-container > p {
+        max-width: 700px;
+    }
+
+    .cards {
+        max-width: 650px;
+    }
+
+    .card-1,
+    .card-2 {
+        flex: 1;
+    }
+
+    .border-line {
+        display: none;
+    }
+
+    .login-container {
+        padding: 35px;
+    }
+
+    .toggle-tabs,
+    .login-form {
+        width: 100%;
+        max-width: 650px;
+    }
+
+}
+
+
+/* =========================================================
+   13. MOBILE PHONES
+   ========================================================= */
+
+@media screen and (max-width: 630px) {
+
+    .landing-pg-container {
+        padding: 25px 20px;
+        gap: 18px;
+    }
+
+    .logo {
+        width: 180px;
+        height: 120px;
+    }
+
+    .text-container {
+        padding: 7px 14px;
+    }
+
+    .text-container p {
+        font-size: 12px;
+    }
+
+    .landing-pg-container h1 {
+        font-size: 29px;
+        line-height: 1.25;
+    }
+
+    .landing-pg-container > p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .cards {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card-1,
+    .card-2 {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .card-1 h2,
+    .card-2 h2 {
+        font-size: 13px;
+    }
+
+    .card-1 ul li,
+    .card-2 ul li {
+        font-size: 12px;
+    }
+
+    .login-container {
+        padding: 25px 20px;
+        gap: 20px;
+    }
+
+    .toggle-tabs {
+        margin-top: 10px;
+        min-height: 55px;
+    }
+
+    .sign-in-btn,
+    .new-acc-btn {
+        font-size: 12px;
+        min-height: 41px;
+    }
+
+    .login-form {
+        padding: 22px 18px;
+        gap: 18px;
+        border-radius: 22px;
+    }
+
+    .login-form h2 {
+        font-size: 20px;
+        padding-top: 10px;
+    }
+
+    .login-form p {
+        font-size: 13px;
+    }
+
+    .login-form h4 {
+        font-size: 13px;
+    }
+
+    .email-input,
+    .password-input {
+        height: 55px;
+    }
+
+    #fullName,
+    #estateTitle,
+    #email,
+    #password,
+    #confirmPassword {
+        font-size: 13px;
+    }
+
+    #submitBtn {
+        min-height: 55px;
+        font-size: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   14. VERY SMALL MOBILE PHONES
+   ========================================================= */
+
+@media screen and (max-width: 380px) {
+
+    .landing-pg-container {
+        padding: 20px 15px;
+    }
+
+    .landing-pg-container h1 {
+        font-size: 25px;
+    }
+
+    .login-container {
+        padding: 20px 12px;
+    }
+
+    .login-form {
+        padding: 20px 14px;
+    }
+
+    .toggle-tabs {
+        padding: 5px;
+    }
+
+    .sign-in-btn,
+    .new-acc-btn {
+        font-size: 11px;
+    }
+
+    .login-form h2 {
+        font-size: 18px;
+    }
+
+    .error-msg {
+        font-size: 10px;
+    }
+
 }

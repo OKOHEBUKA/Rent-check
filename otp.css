@@ -1,170 +1,288 @@
+
 /* Tabs: on this page "Create New Account" is the active one, so we swap the two looks from styles.css */
 .sign-in-btn{
     background-color:white;
     border:none;
 }
+
 .new-acc-btn{
     background-color:rgba(2, 154, 70, 0.05);
-    border:1px  solid rgba(34, 45, 39, 0.3);
+    border:1px solid rgba(34, 45, 39, 0.3);
 }
-.otp-form{
-    width:100%;
-    background-color:rgba(255, 255, 255, 1);
-    border-radius:29px;
-    border: 1px solid rgba(34, 45, 39, 0.3);
-    display:flex;
-    flex-direction:column;
+
+.login-container:has(.otp-form){
+    min-height:100vh;
+    justify-content:center;
     gap:18px;
     padding:30px;
 }
+
+.login-container:has(.otp-form) .toggle-tabs{
+    width:100%;
+    max-width:362px;
+    min-height:46px;
+    margin-top:0;
+    padding:4px;
+    border-radius:16px;
+}
+
+.login-container:has(.otp-form) .sign-in-btn,
+.login-container:has(.otp-form) .new-acc-btn{
+    height:36px;
+    min-height:36px;
+    font-size:12px;
+    border-radius:13px;
+}
+
+.otp-form{
+    width:100%;
+    max-width:362px;
+    min-height:auto;
+    background-color:rgba(255, 255, 255, 1);
+    border-radius:22px;
+    border:1px solid rgba(34, 45, 39, 0.3);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    padding:15px;
+}
+
 .otp-form h2{
     font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-size: 22px;
-    line-height: 100%;
-    letter-spacing: 0%;
+    font-weight:500;
+    font-size:18px;
+    line-height:1.3;
+    letter-spacing:0%;
     color:rgba(34, 45, 39, 1);
 }
+
 .otp-form p{
     font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 140%;
-    letter-spacing: 0%;
+    font-weight:400;
+    font-size:12px;
+    line-height:1.5;
+    letter-spacing:0%;
     color:rgba(34, 45, 39, 1);
 }
+
 .otp-form strong{
     font-weight:600;
     word-break:break-word;
 }
+
 .autofill{
     display:flex;
     align-items:center;
-    gap:8px;
+    gap:6px;
     width:fit-content;
     font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    font-size: 12px;
+    font-weight:400;
+    font-size:10px;
     color:rgba(34, 45, 39, 1);
     cursor:pointer;
 }
+
 .autofill input{
-    width:15px;
-    height:15px;
+    width:12px;
+    height:12px;
     accent-color:#2563eb;
 }
+
 .otp-inputs{
+    width:100%;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:9px;
+    gap:7px;
 }
+
 .otp-box{
     flex:1;
     min-width:0;
-    max-width:63px;
-    height:70px;
+    max-width:44px;
+    height:59px;
     text-align:center;
     background-color:rgba(255, 255, 255, 1);
-    border: 1px solid rgba(34, 45, 39, 0.3);
-    border-radius:21px;
+    border:1px solid rgba(34, 45, 39, 0.3);
+    border-radius:15px;
     font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-size: 24px;
+    font-weight:500;
+    font-size:20px;
     color:rgba(34, 45, 39, 1);
 }
+
 .otp-box:focus{
     outline:none;
     border-color:rgba(2, 154, 70, 1);
 }
+
 .otp-box.input-error{
     border-color:#d93025;
 }
+
 .otp-dash{
-    width:40px;
-    height:2px;
+    width:34px;
+    height:3px;
     background-color:rgba(34, 45, 39, 1);
     flex-shrink:0;
 }
+
 /* the error text sits in the normal flow here (not under an input box) */
 .otp-form .error-msg{
     position:static;
     margin:0;
 }
+
 .otp-form .error-msg:empty{
     display:none;
 }
+
 .resend-row{
     display:flex;
     justify-content:space-between;
     align-items:center;
     gap:10px;
 }
+
 .otp-form .resend-row p{
-    font-size:11px;
+    font-size:9px;
+    line-height:1.4;
     color:rgba(34, 45, 39, 0.7);
 }
+
 #resendBtn{
     background:none;
     border:none;
     padding:0;
     font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    font-size: 11px;
+    font-weight:400;
+    font-size:9px;
     color:rgba(34, 45, 39, 0.7);
     cursor:not-allowed;
 }
+
 #resendBtn:not(:disabled){
     color:rgba(2, 154, 70, 1);
     font-weight:500;
     cursor:pointer;
 }
+
 #verifyBtn{
-    width: 100%;
-    height: 59px;
+    width:100%;
+    min-height:46px;
     background-color:rgba(23, 63, 53, 1);
-    border-radius: 21px;
+    border-radius:15px;
     border:none;
     display:flex;
     justify-content:center;
     align-items:center;
     gap:10px;
-    font-family: Poppins;
-    font-weight: 300;
-    font-size: 18px;
-    line-height: 100%;
-    letter-spacing: 0%;
+    font-family:Poppins, sans-serif;
+    font-weight:300;
+    font-size:12px;
+    line-height:1.4;
+    letter-spacing:0%;
     color:white;
     cursor:pointer;
-    text-decoration: none;
+    text-decoration:none;
 }
+
+#verifyBtn img{
+    width:20px;
+    height:auto;
+    object-fit:contain;
+}
+
 #verifyBtn:disabled{
     opacity:0.7;
     cursor:wait;
 }
+
 #verifyBtn a{
-    text-decoration: none;
+    text-decoration:none;
     color:white;
 }
+
 @media(max-width:900px){
- .otp-form{
-   width:70%;
- }
-}
-@media(max-width:630px){
+    .login-container:has(.otp-form){
+        width:100%;
+        min-height:auto;
+        justify-content:flex-start;
+        padding:35px 25px;
+    }
+
+    .login-container:has(.otp-form) .toggle-tabs,
     .otp-form{
         width:100%;
-        padding:20px;
+        max-width:420px;
     }
+}
+
+@media(max-width:630px){
+    .login-container:has(.otp-form){
+        padding:25px 18px;
+        gap:20px;
+    }
+
+    .otp-form{
+        padding:20px;
+        gap:16px;
+    }
+
+    .otp-form h2{
+        font-size:17px;
+    }
+
+    .otp-form p{
+        font-size:11px;
+    }
+
     .otp-inputs{
         gap:6px;
     }
+
     .otp-box{
-        height:56px;
-        border-radius:14px;
-        font-size:20px;
+        height:54px;
+        max-width:none;
+        border-radius:13px;
+        font-size:18px;
     }
+
     .otp-dash{
-        width:14px;
+        width:16px;
+    }
+
+    .otp-form .resend-row p,
+    #resendBtn{
+        font-size:9px;
+    }
+
+    #verifyBtn{
+        min-height:50px;
+        font-size:12px;
+    }
+}
+
+@media(max-width:380px){
+    .otp-form{
+        padding:16px;
+    }
+
+    .otp-inputs{
+        gap:4px;
+    }
+
+    .otp-box{
+        height:48px;
+        font-size:16px;
+        border-radius:11px;
+    }
+
+    .otp-dash{
+        width:12px;
+    }
+
+    .resend-row{
+        gap:5px;
     }
 }
