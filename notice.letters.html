@@ -14,7 +14,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
     <link href="./css/output.css" rel="stylesheet">
+    <link href="notice.letters.css" rel="stylesheet">
     <script src="dashboard.js" defer></script>
+    <script src="notice.letters.js" defer></script>
 </head>
 
 <body>
@@ -157,9 +159,47 @@
         <button class="btn btn-outline" type="button" popovertarget="caretakerPop"><i class="ph ph-user-plus"></i> Add Caretaker</button>
     </header>
   
-<section>
-
-
+<section class="notice-container">
+    <div class="notice-letter-header">
+        <div class="notice-header-group-1">
+            <h2>Legal Notices & Estate Announcements</h2>
+            <p>Automated rent renewal reminders, legal demand letters & WhatsApp broadcasts</p>
+        </div>
+        <div class="notice-header-group-2">
+            <button class="announcement-btn" type="submit" id="announcement-btn"><img src="assets/megaphone.png" alt="megaphone-icon">New Announcement</button>
+        </div>
+    </div>
+    <div class="notice-letter-content">
+        <div class="letters letter-1">
+            <div class="letter-head">
+                <p>Legal Demand Letter</p>
+            </div>
+            <h3>Notice of Rent Arrears — Flat 3B Ikeja GRA</h3>
+            <p>Recipient: <span class="bold-letter-text">Funmilayo Adeyinka</span> (12 Days Overdue • ₦2,100,000)</p>
+            <div class="status-card">
+                <p><span class="bold-letter-text">Status</span>: Second Reminder Delivered via WhatsApp & Email</p>
+                <p><span class="bold-letter-text">Grace Expiry</span>: Nov 25, 2026 (Formal legal escalation pending)</p>
+            </div>
+            <div class="letter-footer">
+                <h3>STATUS: OPEN</h3>
+                <button class="feedback-btn"><img src="assets/send.png" alt="send-icon">Resend WhatsApp</button>
+            </div>
+        </div>
+        <div class="letters letter-2">
+             <div class="letter-head">Renewal Reminder</div>
+            <h3>Annual Tenancy Renewal Notice (Admiralty Towers)</h3>
+            <p>Recipient: <span class="bold-letter-text">Chinedu Okafor</span> (Due in 5 Days • ₦2,800,000)</p>
+            <div class="status-card">
+                <p><span class="bold-letter-text">Status</span>: Second Reminder Delivered via WhatsApp & Email</p>
+                <p><span class="bold-letter-text">Payment Account</span>: GTBank 0123456789</p>
+            </div>
+             <div class="letter-footer">
+                <h3>STATUS: PROGRESS</h3>
+                <button class="feedback-btn"><img src="assets/link.png" alt="link-icon">Send Payment Link</button>
+            </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 </main>
@@ -829,7 +869,76 @@
 
     </form>
 </div>
+<!-- Announcement popup -->
+<!-- Announcement popup -->
+<div id="announcement-popup" class="announcement-popup">
 
+    <div class="announcement-head">
+        <h2>
+            <img src="assets/megaphone2.png" alt="">
+            Make New Announcement
+        </h2>
+        <p>Send notices to tenants or designated individual</p>
+    </div>
 
+    <form class="announcement-form" id="announcementForm">
+
+        <div class="form-group">
+            <label for="estate">
+                Estate / Units <span class="required">*</span>
+            </label>
+
+            <div class="select-wrapper">
+                <select id="estate" name="estate" required>
+                    <option value="banana-island">Banana Island Waterfront Suit</option>
+                    <option value="lekki">Lekki Phase 1</option>
+                    <option value="ikeja">Ikeja GRA</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="announcement">
+                Announcement <span class="required">*</span>
+            </label>
+
+            <div class="textarea-wrapper">
+                <textarea
+                    id="announcement"
+                    name="announcement"
+                    placeholder="Describe notice and send to your tenants or apartments..."
+                    required></textarea>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="tenant">Select a Tenant (Optional)</label>
+
+            <div class="select-wrapper">
+                <select id="tenant" name="tenant">
+                    <option value="all">All tenants</option>
+                    <option value="tenant1">Tenant 1</option>
+                    <option value="tenant2">Tenant 2</option>
+                    <option value="tenant3">Tenant 3</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Keep the buttons INSIDE the form -->
+        <div class="announcement-footer">
+            <button type="button" class="cancel-announcement">
+                Cancel
+            </button>
+
+            <button type="submit" class="make-announcement">
+                Make Announcement
+            </button>
+        </div>
+
+    </form>
+</div>
+
+    </form>
+</div>
 </body>
 </html>
