@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RentCheck | Enter Recovery OTP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
+    />
+    <link rel="stylesheet" href="Otp2-styles.css" />
+  </head>
+
+  <body>
+    <main class="auth-container">
+      <!-- Left side -->
+      <section class="auth-left">
+        <div class="left-content">
+          <a class="logo">
+           <div class="logo-content">
+            <img src="image 1.png" alt="" class="logo-image" />
+           </div>
+          </a>
+
+          <div class="hero-content">
+            <p class="hero-badge">
+              Built specifically for Nigerian Landlords &amp; Estates
+            </p>
+            <h1 class="hero-heading">
+              Stop tracking multi-million Naira rent on paper &amp; WhatsApp.
+            </h1>
+            <p class="hero-paragraph">
+              Eliminate blind spots across your residential portfolio. RentCheck
+              unifies property records, automates tenant receipts, dispatches
+              artisan tickets, and recovers arrears across Lagos and Abuja
+              estates.
+            </p>
+          </div>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <h4 class="info-card-title info-card-title--problem">
+                <i class="ph ph-x-circle"></i>
+                Scattered Legacy Recordkeeping
+              </h4>
+              <ul class="info-card-list">
+                <li>Bank transfer screenshots lost in chat logs</li>
+                <li>Forgotten rent renewal dates &amp; untracked arrears</li>
+                <li>Verbal maintenance quotes with zero audit trail</li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <h4 class="info-card-title info-card-title--solution">
+                <i class="ph-fill ph-check-circle"></i>
+                Scattered Legacy Recordkeeping
+              </h4>
+              <ul class="info-card-list">
+                <li>Live Naira ledger synced across all 6 estates</li>
+                <li>Automated WhatsApp notices &amp; digital PDF receipts</li>
+                <li>Verified local artisan dispatch &amp; cost controls</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="left-divider"></div>
+      </section>
+
+      <!-- Right side -->
+      <section class="auth-right">
+        <div class="auth-form-wrapper">
+          <div class="forgot-title">Forgot Password?</div>
+
+          <form class="recovery-card" action="#" method="post">
+            <h3 class="recovery-heading">Enter Recovery OTP</h3>
+            <p class="recovery-text">
+              Enter the 6-digit verification code sent to
+              <b class="recovery-email">babatunde@adeyemiestates.ng.</b>
+            </p>
+
+            <label class="autofill">
+              <input type="checkbox" checked />
+              Autofill Password?
+            </label>
+
+            <div class="otp-group">
+              <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+              <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <span class="otp-dash" aria-hidden="true"></span>
+              <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+              <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+              <input class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+            </div>
+
+            <div class="otp-meta">
+              <span>Resend Code in: <b id="timer">59s</b></span>
+              <button type="button" class="resend-link" id="resend">Resend OTP</button>
+            </div>
+
+             <a href="verify-Reset.html" class="recovery-button">
+              Verify Code &amp; Reset Password
+              <i class="ph ph-arrow-right"></i>
+             </a>
+              
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
