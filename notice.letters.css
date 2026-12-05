@@ -1,0 +1,569 @@
+
+/* =====================================================
+   1. NOTICE & LETTERS MAIN CONTAINER
+===================================================== */
+
+.notice-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: rgba(234, 242, 236, 1);
+}
+
+.notice-letter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.notice-header-group-1 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notice-header-group-1 h2 {
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.notice-header-group-1 p {
+    font-size: 15px;
+    font-weight: 400;
+}
+
+
+/* =====================================================
+   2. NEW ANNOUNCEMENT BUTTON
+===================================================== */
+
+.announcement-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: white;
+    background-color: rgba(23, 63, 53, 1);
+    border: none;
+    border-radius: 4px;
+
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 10px;
+    margin-top: 20px;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.announcement-btn img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.announcement-btn:hover {
+    background-color: #245d4d;
+}
+
+
+/* =====================================================
+   3. DYNAMIC NOTICE LETTER GRID
+===================================================== */
+
+.notice-letter-content {
+    display: grid;
+
+    /* Automatically expands cards to fill available space */
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+}
+
+
+/* =====================================================
+   4. INDIVIDUAL LETTER / ANNOUNCEMENT CARDS
+===================================================== */
+
+.letters {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.letters h3 {
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: -10px;
+    overflow-wrap: anywhere;
+}
+
+.letters p {
+    font-size: 12px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.bold-letter-text {
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   5. LETTER HEADINGS / BADGES
+===================================================== */
+
+.letter-head {
+    background-color: rgba(196, 0, 0, 0.12);
+    color: rgba(172, 0, 3, 1);
+
+    font-size: 13px;
+    font-weight: 400;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 5px 10px;
+    border-radius: 3px;
+}
+
+.letter-2 .letter-head {
+    background-color: rgba(255, 183, 0, 0.15);
+    color: rgba(239, 136, 18, 1);
+}
+
+
+/* =====================================================
+   6. STATUS INFORMATION
+===================================================== */
+
+.status-card {
+    background-color: rgba(234, 242, 236, 1);
+    border-radius: 4px;
+    padding: 10px;
+    min-width: 0;
+}
+
+.status-card p {
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   7. LETTER FOOTER
+===================================================== */
+
+.letter-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding-top: 10px;
+    border-top: 2px solid rgba(234, 242, 236, 1);
+}
+
+.letter-footer h3 {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.letter-footer p {
+    font-size: 12px;
+    color: #777;
+    margin: 0;
+}
+
+
+/* =====================================================
+   8. FEEDBACK BUTTONS
+===================================================== */
+
+.feedback-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    color: white;
+    background-color: rgba(23, 63, 53, 1);
+
+    border: none;
+    border-radius: 4px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    padding: 8px 10px;
+    max-width: 100%;
+
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s ease;
+}
+
+.feedback-btn img {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.feedback-btn:hover {
+    background-color: #245d4d;
+}
+
+
+/* =====================================================
+   9. DYNAMICALLY GENERATED ANNOUNCEMENT CARDS
+===================================================== */
+
+.announcement-card {
+    background-color: white;
+}
+
+.announcement-card .letter-head {
+    background-color: rgba(23, 63, 53, 0.12);
+    color: rgba(23, 63, 53, 1);
+
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.announcement-card .status-card {
+    min-height: 80px;
+}
+
+.announcement-card .letter-footer {
+    align-items: center;
+}
+
+
+/* =====================================================
+   10. ANNOUNCEMENT POPUP
+===================================================== */
+
+.announcement-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(786px, calc(100% - 32px));
+    max-height: 90vh;
+
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: white;
+    padding: 30px;
+    border-radius: 20px;
+
+    z-index: 1000;
+}
+
+.announcement-popup.show {
+    display: flex;
+}
+
+
+/* =====================================================
+   11. POPUP HEADER
+===================================================== */
+
+.announcement-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    padding-bottom: 15px;
+
+    border-bottom: 2px solid rgba(217, 217, 217, 1);
+}
+
+.announcement-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.announcement-head h2 img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.announcement-head p {
+    font-size: 13px;
+    color: #666;
+}
+
+
+/* =====================================================
+   12. ANNOUNCEMENT FORM
+===================================================== */
+
+.announcement-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+
+    width: 100%;
+    margin-top: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.required {
+    color: red;
+}
+
+
+/* =====================================================
+   13. SELECT DROPDOWN
+===================================================== */
+
+.select-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+
+    background-color: rgba(228, 228, 228, 1);
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.select-wrapper select {
+    width: 100%;
+
+    background-color: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 14px;
+    font-family: inherit;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   14. ANNOUNCEMENT TEXTAREA
+===================================================== */
+
+.textarea-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+
+    background-color: rgba(228, 228, 228, 1);
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.textarea-wrapper textarea {
+    width: 100%;
+    height: 182px;
+
+    background-color: transparent;
+    border: none;
+    outline: none;
+
+    resize: vertical;
+
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.textarea-wrapper textarea::placeholder {
+    color: #777;
+}
+
+
+/* =====================================================
+   15. POPUP FOOTER BUTTONS
+===================================================== */
+
+.announcement-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    width: 100%;
+    margin-top: 10px;
+}
+
+.cancel-announcement,
+.make-announcement {
+    border-radius: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.cancel-announcement {
+    color: rgba(23, 63, 53, 1);
+    background-color: white;
+    border: 1px solid rgba(23, 63, 53, 1);
+}
+
+.make-announcement {
+    color: white;
+    background-color: rgba(23, 63, 53, 1);
+    border: none;
+}
+
+.cancel-announcement:hover {
+    background-color: rgba(23, 63, 53, 0.08);
+}
+
+.make-announcement:hover {
+    background-color: #245d4d;
+}
+
+
+/* =====================================================
+   16. TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 1024px) {
+
+    .notice-header-group-1 h2 {
+        font-size: 26px;
+    }
+
+    .letters {
+        padding: 16px;
+    }
+
+}
+
+
+/* =====================================================
+   17. MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .notice-letter-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .notice-header-group-1 h2 {
+        font-size: 22px;
+    }
+
+    .notice-header-group-1 p {
+        font-size: 13px;
+    }
+
+    .announcement-btn {
+        margin-top: 5px;
+    }
+
+    .letters {
+        padding: 18px;
+    }
+
+    .letter-footer {
+        justify-content: space-between;
+    }
+
+    .announcement-popup {
+        width: calc(100% - 24px);
+        max-height: 90vh;
+
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .announcement-head h2 {
+        font-size: 18px;
+    }
+
+    .announcement-form {
+        gap: 20px;
+    }
+
+    .select-wrapper,
+    .textarea-wrapper {
+        padding: 14px;
+    }
+
+    .announcement-footer {
+        gap: 10px;
+    }
+
+    .announcement-footer button {
+        flex: 1;
+    }
+
+}
+
+
+/* =====================================================
+   18. SMALL MOBILE SCREENS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .letters {
+        padding: 14px;
+    }
+
+    .letter-footer {
+        align-items: flex-start;
+    }
+
+    .feedback-btn {
+        font-size: 11px;
+        padding: 7px;
+    }
+
+    .announcement-head h2 {
+        font-size: 16px;
+    }
+
+}
