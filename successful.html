@@ -3,10 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RentCheck | Forgot Password</title>
+    <title>RentCheck | Password Changed</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <a ></a>href=" </a>
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
       rel="stylesheet"
@@ -21,13 +20,14 @@
       type="text/css"
       href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
     />
-    <link rel="stylesheet" href="Forgotpassword-styles.css" />
+    <link rel="stylesheet" href="successful-styles.css" />
   </head>
+
   <body>
     <main class="auth-container">
       <!-- Left side -->
       <section class="auth-left">
-        <div class="left-content">
+            <div class="left-content">
           <a class="logo">
            <div class="logo-content">
             <img src="image 1.png" alt="" class="logo-image" />
@@ -81,39 +81,15 @@
 
       <!-- Right side -->
       <section class="auth-right">
-        <div class="auth-form-wrapper">
-          <div class="forgot-title">Forgot Password?</div>
+        <div class="success-wrapper">
+        <img src="assets/carbon_password@2x.png" alt="" class="success-key" />
 
-          <form class="recovery-card" action="#" method="post">
-            <span class="step-badge">Password Recovery • Step 1 of 3</span>
-            <p class="recovery-text">
-              Enter your registered email address or Nigerian phone number to
-              receive an account recovery code.
-            </p>
+          <h2 class="success-title">Password Changed Successfully</h2>
 
-            <label for="identifier" class="recovery-label"
-              >Email or Phone Number (+234)</label
-            >
-            <input
-              type="text"
-              id="identifier"
-              name="identifier"
-              class="recovery-input"
-              placeholder="babatunde@adeyemiestates.ng"
-              autocomplete="username"
-              required
-            />
-
-             <a href="Otp2.html" class="recovery-button">
-              Send Recovery OTP Code
-             <i class="ph ph-arrow-right"></i>
-             </a>
-
-            <a href="#" class="back-link">
-              <i class="ph ph-arrow-left"></i>
-              Back to Sign In.
-            </a>
-          </form>
+          <a href="#" class="back-button">
+            <i class="ph ph-arrow-left"></i>
+            Back To Sign in
+          </a>
         </div>
       </section>
     </main>
