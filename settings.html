@@ -1,835 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RentCheck | Proptech Command</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  
-    <link href="./css/output.css" rel="stylesheet">
-    <script src="dashboard.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentCheck - Settings & Account Controls</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Poppins','sans-serif']},colors:{mint:'#e8f2ee',forest:'#0d3b2a',field:'#e9f1ee'}}}}
+</script>
+<style>
+.hide{display:none!important}
+.nav-item.on{background:rgba(255,255,255,.14);color:#fff}
+.tab-btn{padding:6px 12px;font-size:10px;font-weight:500;color:#374151;border-radius:4px 4px 0 0}
+.tab-btn.on{background:#fff;color:#0d3b2a;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tab-btn.danger{color:#c2410c}
+.tab-btn.danger.on{color:#dc2626}
+.lbl{font-size:9px;color:#6b7280;font-weight:500}
+.fld{background:#e9f1ee;border-radius:4px;padding:10px 12px;font-size:10px;font-weight:600;width:100%;outline:none}
+input[type=checkbox]{accent-color:#15803d}
+</style>
 </head>
+<body class="font-sans bg-mint text-gray-900">
+<div class="flex min-h-screen">
 
-<body>
-<div class="app">
-   
-    <!-- MOBILE MENU -->
-    <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="Toggle menu">
+<!-- SIDEBAR -->
+<aside class="w-[200px] shrink-0 bg-gradient-to-b from-[#1d6b45] to-[#0f3f2b] flex flex-col px-3 py-4 sticky top-0 h-screen">
+  <div class="flex items-center gap-1.5 px-1">
+    <svg class="w-6 h-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>
+    <div class="leading-none"><div class="text-[17px] font-semibold text-white">Rent<span class="text-emerald-300">Check</span></div>
+    <div class="text-[7px] tracking-[.15em] text-green-100/80 mt-1">PROPTECH COMMAND</div></div>
+  </div>
+  <div class="mt-5 rounded-md bg-[#0b2e1f] px-3 py-2.5 flex items-center gap-2 border border-white/5">
+    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+    <div class="leading-tight"><div class="text-[8px] font-semibold text-green-100">Unified Sync Active</div><div class="text-[6px] text-green-200/70">Lagos &amp; Abuja Portfolios</div></div>
+  </div>
+  <nav class="mt-5 space-y-1.5 flex-1">
+  <a href="#" data-nav="dashboard" class="nav-item flex items-center gap-2 px-2.5 py-2 rounded-md text-[10px] font-medium text-green-50 hover:bg-white/10"><span class="w-4 text-center">▦</span><span>Dashboard</span></a>
+<a href="#" data-nav="properties" class="nav-item flex items-center gap-2 px-2.5 py-2 rounded-md text-[10px] font-medium text-green-50 hover:bg-white/10"><span class="w-4 text-center">▤</span><span>Properties & Units</span><span class="ml-auto w-4 h-4 grid place-items-center rounded-full bg-emerald-500 text-[8px] text-white">6</span></a>
+<a href="#" data-nav="tenants" class="nav-item flex items-center gap-2 px-2.5 py-2 rounded-md text-[10px] font-medium text-green-50 hover:bg-white/10"><span class="w-4 text-center">☺</span><span>Tenants</span><span class="ml-auto text-[9px] text-green-200/70">28 Active</span></a>
+<a href="#" data-nav="caretakers" class="nav-item flex items-center gap-2 px-2.5 py-2 rounded-md text-[10px] font-medium text-green-50 hover:bg-white/10"><span class="w-4 text-center">☻</span><span>Caretakers</span><span class="ml-auto text-[8px] px-2 rounded bg-emerald-500 text-white">Active</span></a>
+<a href="#" data-nav="payments" class="nav-item flex items-center gap-2 px-2.5 py-2 rounded-md text-[10px] font-medium text-green-50 hover:bg-white/10"><span class="w-4 text-center">▭</span><span>Payments</span><span class="ml-auto text-[8px] px-2 rounded bg-emerald-500 text-white">Budget</span></a>
+<a href="#" data-nav="maintenance" class="nav-item flex items-center gap-2 px-2.5 py-2 rounded-md text-[10px] font-medium text-green-50 hover:bg-white/10"><span class="w-4 text-center">✎</span><span>Maintenance</span><span class="ml-auto text-[8px] px-2 rounded bg-amber-500 text-white">Open</span></a>
+<a href="#" data-nav="notices" class="nav-item flex items-center gap-2 px-2.5 py-2 rounded-md text-[10px] font-medium text-green-50 hover:bg-white/10"><span class="w-4 text-center">♪</span><span>Notices & Letters</span><span class="ml-auto w-4 h-3 rounded-full bg-purple-500"></span></a>
+<a href="#" data-nav="settings" class="nav-item flex items-center gap-2 px-2.5 py-2 rounded-md text-[10px] font-medium text-green-50 hover:bg-white/10"><span class="w-4 text-center">⚙</span><span>Settings</span></a>
 
-<!-- ===================== SIDEBAR ===================== -->
-<aside class="sidebar" id="sidebar" aria-label="Main navigation">
-
-    <div class="brand">
-        <div class="logo">
-            <img src="assets/image.svg" alt="PropTech Command">
-            <p class="brand-sub">PROPTECH COMMAND</p>
-        </div>
-    </div>
-
-    <div class="sync-card">
-        <span class="sync-dot"></span>
-        <div>
-            <strong>Unified Sync Active</strong>
-            <span>Lagos &amp; Abuja Portfolios</span>
-        </div>
-    </div>
-
-    <nav class="side-nav">
-        <a href="dashboard.html" class="nav-item">
-            <i class="ph ph-squares-four"></i>
-            <span class="nav-label">Dashboard</span>
-        </a>
-
-        <a href="properties.html" class="nav-item">
-            <i class="ph ph-buildings"></i>
-            <span class="nav-label">Properties &amp; Units</span>
-            <span class="chip chip-green">6</span>
-        </a>
-
-        <a href="Tenant.html" class="nav-item">
-            <i class="ph ph-users"></i>
-            <span class="nav-label">Tenants</span>
-            <span class="nav-note chip chip-green">36 Active</span>
-        </a>
-
-        <a href="caretaker.html" class="nav-item">
-            <i class="ph ph-users-three"></i>
-            <span class="nav-label">Caretakers</span>
-            <span class="chip chip-green">1 Active</span>
-        </a>
-
-        <a href="payment.html" class="nav-item">
-            <i class="ph ph-credit-card"></i>
-            <span class="nav-label">Payments</span>
-            <span class="chip chip-green">₦Ledger</span>
-        </a>
-
-        <a href="maintenance.html" class="nav-item">
-            <i class="ph ph-wrench"></i>
-            <span class="nav-label">Maintenance</span>
-            <span class="chip chip-amber">4 Open</span>
-        </a>
-
-        <a href="notice.letters.html" class="nav-item">
-            <i class="ph ph-bell"></i>
-            <span class="nav-label">Notice &amp; Letters</span>
-            <span class="chip chip-purple">2</span>
-        </a>
-
-        <a href="settings.html" class="nav-item active">
-            <i class="ph ph-gear-six"></i>
-            <span class="nav-label">Settings</span>
-        </a>
-    </nav>
-
-    <div class="side-foot">
-        <div class="user-card">
-            <span class="user-avatar">BA</span>
-            <div>
-                <strong>Chief Babatunde Adeyemi</strong>
-                <span>Adeyemi Estate Holdings</span>
-            </div>
-        </div>
-
-        <button class="signout" type="button">
-            <i class="ph ph-sign-out"></i> Sign Out
-        </button>
-    </div>
-
+  </nav>
+  <div class="rounded-md bg-emerald-800/60 px-2 py-2 flex items-center gap-2">
+    <div class="w-6 h-6 rounded-md bg-emerald-950 grid place-items-center text-[8px] text-green-100">BA</div>
+    <div class="leading-tight"><div class="text-[7px] font-semibold text-white">Chief Babatunde Adeyemi</div><div class="text-[6px] text-green-200/80">Adeyemi Estate Holdings</div></div>
+  </div>
+  <button onclick="openModal('signoutModal')" class="mt-2 text-left text-[7px] text-green-100/80 px-2">⇥ Sign Out</button>
 </aside>
 
-<!-- ===================== SIDEBAR OVERLAY ===================== -->
-<div class="scrim" aria-hidden="true"></div>
+<div class="flex-1 min-w-0">
+<!-- TOPBAR -->
+<header class="bg-white h-11 flex items-center gap-3 px-5 border-b border-gray-100">
+  <button class="text-[8px] border border-gray-300 rounded px-2 py-1 whitespace-nowrap">▤ All properties &nbsp;(6 Estates • 42 Units)</button>
+  <div class="flex-1 max-w-[320px]"><input class="w-full border border-gray-300 rounded px-2 py-1 text-[8px]" placeholder="Search tenant, unit, receipt..."></div>
+  <span class="relative text-[10px]">🔔︎<span class="absolute -top-1 -right-0.5 w-1.5 h-1.5 bg-red-500 rounded-full"></span></span>
+  <button class="text-[8px] bg-forest text-white rounded px-2.5 py-1.5 font-medium">⊕ Record Payment</button>
+  <button class="text-[8px] bg-emerald-100 text-forest rounded px-2.5 py-1.5 font-medium">♙ Add Tenant</button>
+  <button class="text-[8px] bg-white border border-gray-200 rounded px-2.5 py-1.5 font-medium">♙ Add Caretaker</button>
+</header>
 
+<!-- SETTINGS -->
+<main id="v-settings" class="px-8 pt-8 pb-10">
+  <div class="flex justify-between items-start">
+    <div>
+      <h1 class="text-[19px] font-medium leading-tight">Settings &amp; Account Controls</h1>
+      <p class="text-[8px] text-gray-700 font-medium">Landlord profile, NUBAN collection accounts, reminder triggers, and caretaker user management</p>
+    </div>
+    <button class="bg-forest text-white text-[8px] rounded px-3 py-1.5 font-medium">+ &nbsp;Assign Caretaker To Site</button>
+  </div>
 
-    <!-- ===================== MAIN ===================== -->
+  <div class="flex gap-2 border-b border-gray-300 mt-7">
+    <button class="tab-btn on" data-tab="profile">Landlord Profile</button>
+    <button class="tab-btn" data-tab="bank">Bank Account (NUBAN)</button>
+    <button class="tab-btn" data-tab="reminders">Reminders Engine</button>
+    <button class="tab-btn" data-tab="team">Team &amp; Caretakers Sync</button>
+    <button class="tab-btn danger" data-tab="signout">Session/Sign Out</button>
+  </div>
 
- <main class=" main w-full min-w-0 max-w-full flex-1 bg-[#eaf3ee] pb-10">
-    
-     <!-- TOPBAR -->
-    <header class="topbar">
-        <label for="navToggle" class="icon-btn menu-btn" aria-label="Open menu"><i class="ph ph-list"></i></label>
+  <!-- Profile -->
+  <section id="tab-profile" class="tab bg-white rounded-md shadow-sm mt-2 px-4 py-4">
+    <div class="text-[8px] tracking-wider text-gray-600 font-medium mb-3">LANDLORD INFORMATIONS</div>
+    <div class="grid grid-cols-2 gap-x-6">
+      <div class="space-y-3">
+        <div><div class="lbl mb-1">Full Legal Names</div><input class="fld" value="Babatunde Adeyemi"></div>
+        <div><div class="lbl mb-1">Phone Number</div><input class="fld" value="08012534564"></div>
+        <div><div class="lbl mb-1">Email</div><input class="fld" value="babatundeproperties@gmail.com"></div>
+      </div>
+      <div class="space-y-3">
+        <div><div class="lbl mb-1">Title</div>
+          <select class="fld !w-24 !font-medium"><option>Chief</option><option>Mr</option><option>Mrs</option><option>Dr</option></select></div>
+        <div><div class="lbl mb-1">Portfolio Title</div><input class="fld" value="Babatunde Arena"></div>
+      </div>
+    </div>
+    <div class="text-right mt-3"><button class="bg-forest text-white text-[8px] rounded px-3 py-1.5 font-medium">Save Details</button></div>
+  </section>
 
-        <details class="estate">
-            <summary class="estate-btn">
-                <i class="ph ph-buildings"></i>
-                <span>All properties</span>
-                <span class="estate-meta">(6 Estates • 42Units)</span>
-                <i class="ph ph-caret-down"></i>
-            </summary>
-            <ul class="estate-menu">
-                <li>All properties</li>
-                <li>Admiralty Towers</li>
-                <li>Maitama Heights</li>
-                <li>Lekki Gardens Ph. 2</li>
-                <li>Ikeja GRA Court</li>
-                <li>Garki Grove, Abuja</li>
-                <li>Victoria Crest</li>
-            </ul>
-        </details>
+  <!-- Bank -->
+  <section id="tab-bank" class="tab hide bg-white rounded-md shadow-sm mt-2 px-4 py-4 w-[62%]">
+    <h3 class="text-[11px] font-semibold mb-3">Rent Settlement Accounts (NUBAN)</h3>
+    <div class="space-y-2">
+      <div class="bg-field rounded px-3 py-2 flex justify-between items-center">
+        <div class="leading-snug"><div class="text-[8px] font-semibold">Guaranty Trust Bank (GTBank) • 0148293112</div><div class="text-[7px] text-gray-600">Adeyemi Estate Holdings • Lagos Properties Settlement</div></div>
+        <span class="text-[7px] bg-emerald-200 text-emerald-800 rounded-sm px-2 py-0.5 font-medium">PRIMARY</span>
+      </div>
+      <div class="bg-field rounded px-3 py-2 flex justify-between items-center">
+        <div class="leading-snug"><div class="text-[8px] font-semibold">Zenith Bank Plc • 1019848271</div><div class="text-[7px] text-gray-600">Adeyemi Estate Holdings • Abuja Properties Settlement</div></div>
+        <span class="text-[7px] bg-white text-gray-600 rounded-sm px-2 py-0.5 font-medium">Active</span>
+      </div>
+    </div>
+  </section>
 
-        <label class="search">
-            <i class="ph ph-magnifying-glass"></i>
-            <input type="search" placeholder="Search tenant, unit, receipt....." autocomplete="off">
-        </label>
+  <!-- Reminders -->
+  <section id="tab-reminders" class="tab hide bg-white rounded-md shadow-sm mt-2 px-4 py-4 w-[68%]">
+    <h3 class="text-[11px] font-semibold mb-3">Automated Reminders &amp; WhatsApp Triggers</h3>
+    <label class="bg-field rounded px-3 py-2 flex justify-between items-center text-[8px] font-semibold mb-2 w-[85%]">Send automated WhatsApp reminder 14 days before rent due date <input type="checkbox" checked></label>
+    <label class="bg-field rounded px-3 py-2 flex justify-between items-center text-[8px] font-semibold w-[85%]">Notify landlord immediately when a caretaker logs a cash payment <input type="checkbox" checked></label>
+    <button class="mt-3 bg-forest text-white text-[8px] rounded px-3 py-1.5 font-medium">Save Changes</button>
+  </section>
 
-        <details class="bell">
-            <summary class="icon-btn" aria-label="Notifications">
-                <i class="ph ph-bell"></i>
-                <span class="bell-badge">2</span>
-            </summary>
-            <div class="bell-panel">
-                <p><i class="ph ph-clock"></i> Chinedu Okafor's rent is due in 3 days.</p>
-                <p><i class="ph ph-warning"></i> Borehole pump failure reported at Admiralty Towers.</p>
-            </div>
-        </details>
+  <!-- Team -->
+  <section id="tab-team" class="tab hide bg-white rounded-md shadow-sm mt-2 px-4 py-3">
+    <h3 class="text-[10px] font-semibold mb-2">User Management Sync</h3>
+    <div class="grid grid-cols-12 text-[7px] tracking-wider text-gray-500 font-medium border-b border-gray-200 pb-1.5 px-2">
+      <div class="col-span-5">CARETAKERS</div><div class="col-span-4">ASSIGNED PROPERTIES</div><div class="col-span-3">STATUS</div></div>
+    <div class="grid grid-cols-12 items-center bg-field rounded px-2 py-3 mt-1.5 text-[7px]">
+      <div class="col-span-5 font-semibold">Tunde Bakare (tunde.bakare@adeyemiestates.ng)</div>
+      <div class="col-span-4 text-gray-600">Admiralty Towers, Victoria Crest</div>
+      <div class="col-span-3"><span class="bg-emerald-200 text-emerald-800 rounded-sm px-2 py-0.5">Active</span></div></div>
+    <div class="grid grid-cols-12 items-center bg-field rounded px-2 py-3 mt-2 text-[7px]">
+      <div class="col-span-5 font-semibold">Halima Danjuma (halima.d@adeyemiestates.ng)</div>
+      <div class="col-span-4 text-gray-600">Maitama Luxury Courts</div>
+      <div class="col-span-3"><span class="bg-amber-200 text-amber-700 rounded-sm px-2 py-0.5">Pending</span></div></div>
+    <div class="text-right mt-3"><a href="#" onclick="openModal('editModal');return false" class="text-[7px] font-semibold">View &amp; Edit Caretaker Access →</a></div>
+    <div class="text-right mt-2"><a href="#" onclick="openModal('inviteModal');return false" class="text-[7px] text-gray-500">🔗 View Link</a></div>
+  </section>
 
-        <!-- These three buttons open the pop-up forms at the bottom of this file -->
-        <button class="btn btn-primary" type="button" popovertarget="paymentPop"><i class="ph ph-plus-circle"></i> Record Payment</button>
-        <button class="btn btn-soft" type="button" popovertarget="tenantPop"><i class="ph ph-user-plus"></i> Add Tenant</button>
-        <button class="btn btn-outline" type="button" popovertarget="caretakerPop"><i class="ph ph-user-plus"></i> Add Caretaker</button>
-    </header>
-  
-<section>
-
-
-</section>
-
+  <!-- Sign out -->
+  <section id="tab-signout" class="tab hide bg-white rounded-md shadow-sm mt-2 px-3 py-3 w-[300px]">
+    <button onclick="openModal('signoutModal')" class="bg-red-700 text-white text-[11px] font-medium rounded-sm px-3 py-1.5">⇥ Sign Out</button>
+    <p class="text-[7px] font-medium mt-2">You Are About To Sign Out of Your Property Portfolio</p>
+  </section>
 </main>
 
-
- <!-- ===================================================================================================================
-       !  SECTION FOR ALL THE POPS. WE ARE NOT USING TAILWIND FOR THIS BECAUSE THE POPUPS WILL BE IN ALL THE WEBPAGES   !
-       ==================================================================================================================  -->
-        
-<!-- RECORD PAYMENT POPUP -->
-<div id="paymentPop" popover class="modal payment-modal" aria-labelledby="paymentTitle">
-
-    <form class="modal-form payment-form" id="paymentForm" action="#">
-
-        <div class="modal-head">
-            <h3 id="paymentTitle" class="paymentTitle">
-                <i class="ph ph-plus-circle"></i>
-                Record Payment
-            </h3>
-
-            <button
-                type="button"
-                class="modal-x"
-                popovertarget="paymentPop"
-                popovertargetaction="hide"
-                aria-label="Close payment popup">
-                <i class="ph ph-x"></i>
-            </button>
-        </div>
-
-        <!-- Select Tenant -->
-        <label class="full-width">
-            Select Tenant
-            <select name="tenant" required>
-                <option value="">Select a tenant</option>
-                <option value="tunde">Tunde Bakare (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="zainab">Zainab Musa (Maitama Heights • Suite 2A)</option>
-                <option value="emeka">Emeka Nwachukwu (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="funmilayo">Funmilayo Adeyinka (Ikeja GRA Court • Flat 3B)</option>
-                <option value="ibrahim">Ibrahim Danjuma (Garki Grove, Abuja • Duplex 5)</option>
-                <option value="chioma">Chioma Umeh (Admiralty Towers • Flat 2A)</option>
-            </select>
-        </label>
-
-        <!-- Amount and Date -->
-        <div class="payment-fields">
-
-            <label>
-                Amount Paid (₦)
-                <input
-                    type="number"
-                    name="amount"
-                    placeholder="e.g. 2,500,000"
-                    min="1"
-                    required>
-            </label>
-
-            <label>
-                Payment Date
-                <input
-                    type="date"
-                    name="paymentDate"
-                    required>
-            </label>
-
-        </div>
-
-        <!-- Payment Method and Period -->
-        <div class="payment-fields">
-
-            <label>
-                Payment Method
-                <select name="paymentMethod" required>
-                    <option value="">Select payment method</option>
-                    <option>GT Bank Direct Transfer</option>
-                    <option>Bank Transfer</option>
-                    <option>Paystack</option>
-                    <option>Cash</option>
-                    <option>Direct Debit</option>
-                </select>
-            </label>
-
-            <label>
-                Payment Period
-                <select name="paymentPeriod" required>
-                    <option value="">Select payment period</option>
-                    <option>Annual Rent Renewal</option>
-                    <option>Monthly Rent</option>
-                    <option>Service Charge</option>
-                    <option>Other</option>
-                </select>
-            </label>
-
-        </div>
-
-        <!-- Reference -->
-        <label class="full-width">
-            Reference / Teller
-            <input
-                type="text"
-                name="reference"
-                placeholder="e.g. GTB/TR/88492019482">
-        </label>
-
-        <!-- Information Notice -->
-        <div class="payment-notice">
-            <i class="ph-fill ph-check-circle"></i>
-            <span>
-                Submitting will automatically issue a digital RentCheck
-                receipt to the tenant's email &amp; WhatsApp.
-            </span>
-        </div>
-
-        <!-- Actions -->
-        <div class="payment-actions">
-
-            <button
-                type="button"
-                class="cancel-payment"
-                popovertarget="paymentPop"
-                popovertargetaction="hide">
-                Cancel
-            </button>
-
-            <button type="submit" class="post-payment">
-                Post Payment Ledger
-            </button>
-
-        </div>
-
-    </form>
+<!-- CARETAKER PAGE -->
+<main id="v-caretakers" class="hide px-8 pt-8 pb-10">
+  <div class="flex justify-between items-start">
+    <div><h1 class="text-[19px] font-medium leading-tight">Caretaker &amp; Status</h1>
+    <p class="text-[8px] text-gray-700 font-medium">View Onboarded/Assigned Caretakers</p></div>
+    <button class="bg-forest text-white text-[8px] rounded px-3 py-1.5 font-medium">+ &nbsp;Assign Caretaker To Site</button>
+  </div>
+  <div class="border-b border-gray-300 mt-7"><span class="tab-btn on inline-block">Team &amp; Caretakers Sync</span></div>
+  <section class="bg-white rounded-md shadow-sm mt-2 px-4 py-3">
+    <h3 class="text-[10px] font-semibold mb-2">User Management Sync</h3>
+    <div class="grid grid-cols-12 text-[7px] tracking-wider text-gray-500 font-medium border-b border-gray-200 pb-1.5 px-2">
+      <div class="col-span-6">CARETAKERS</div><div class="col-span-4">ASSIGNED PROPERTIES</div><div class="col-span-2">STATUS</div></div>
+    <div class="grid grid-cols-12 items-center bg-field rounded px-2 py-3 mt-1.5 text-[7px]">
+      <div class="col-span-6 font-semibold">Tunde Bakare (tunde.bakare@adeyemiestates.ng)</div>
+      <div class="col-span-4 text-gray-600">Admiralty Towers, Victoria Crest</div>
+      <div class="col-span-2"><span class="bg-emerald-200 text-emerald-800 rounded-sm px-2 py-0.5">Active</span></div></div>
+    <div class="grid grid-cols-12 items-center bg-field rounded px-2 py-3 mt-2 text-[7px]">
+      <div class="col-span-6 font-semibold">Halima Danjuma (halima.d@adeyemiestates.ng)</div>
+      <div class="col-span-4 text-gray-600">Maitama Luxury Courts</div>
+      <div class="col-span-2"><span class="bg-amber-200 text-amber-700 rounded-sm px-2 py-0.5">Pending</span></div></div>
+    <div class="text-right mt-4"><a href="#" id="goSettings" class="text-[7px] text-gray-600">Go To <b class="text-black">Settings</b> To View/Edit Caretaker Access →</a></div>
+  </section>
+</main>
+</div>
 </div>
 
-<!-- ===================== INVITE CARETAKER POPUP ===================== -->
-
-<div id="caretakerPop"
-     popover
-     class="modal caretaker-modal"
-     aria-labelledby="caretakerTitle">
-
-    <form class="modal-form caretaker-form"
-          id="caretakerForm"
-          action="#">
-
-        <!-- POPUP HEADER -->
-        <div class="modal-head caretaker-modal-head">
-
-            <div class="caretaker-modal-heading">
-
-                <span class="caretaker-modal-icon">
-                    <i class="ph ph-user-plus"></i>
-                </span>
-
-                <div class="caretakerhead">
-                    <h3 id="caretakerTitle">Invite a Caretaker</h3>
-                    <p>
-                        Grant property-scoped access to your estate manager
-                        or caretaker.
-                    </p>
-                </div>
-
-            </div>
-
-            <button type="button"
-                    class="modal-x"
-                    popovertarget="caretakerPop"
-                    popovertargetaction="hide"
-                    aria-label="Close caretaker popup">
-
-                <i class="ph ph-x"></i>
-
-            </button>
-
-        </div>
-
-        <!-- FULL NAME -->
-        <label class="full-width" for="caretakerName">
-            Full Name
-
-            <input type="text"
-                   id="caretakerName"
-                   name="caretakerName"
-                   placeholder="e.g. Sanusi Ibrahim"
-                   autocomplete="name"
-                   required>
-        </label>
-
-        <!-- AGREED RENT AND PROPERTY -->
-        <div class="caretaker-form-grid">
-
-            <label for="agreedRent">
-                Agreed Rent (₦ / Year)
-
-                <input type="number"
-                       id="agreedRent"
-                       name="agreedRent"
-                       placeholder="e.g. 2,500,000"
-                       min="0">
-            </label>
-
-            <label for="caretakerProperty">
-                Assign Property
-
-    <select id="caretakerProperty" name="property" required>
-        <option value="">Select property</option>
-        <option value="admiralty-towers">Admiralty Towers · Flat B</option>
-        <option value="maitama-luxury-courts">Maitama Luxury Courts</option>
-        <option value="victoria-crest">Victoria Crest</option>
-        <option value="wuse-ii-terraces">Wuse II Terraces</option>
-        <option value="lekki-palm-court">Lekki Palm Court</option>
-        <option value="ikeja-gra-executive-villas">Ikeja GRA Executive Villas</option>
-    </select>
-    </label>
-
-        </div>
-
-        <!-- PHONE NUMBER AND ROLE -->
-        <div class="caretaker-form-grid">
-
-            <label for="caretakerPhone">
-                Phone Number
-
-                <input type="tel"
-                       id="caretakerPhone"
-                       name="phone"
-                       placeholder="e.g. 090011223355"
-                       autocomplete="tel"
-                       required>
-            </label>
-
-            <label for="caretakerRole">
-                Role
-
-                <select id="caretakerRole"
-                        name="role"
-                        required>
-
-                    <option value="Caretaker">Caretaker</option>
-        
-                </select>
-            </label>
-
-        </div>
-
-        <!-- EMAIL ADDRESS -->
-        <label class="full-width" for="caretakerEmail">
-            Email Address
-
-            <input type="email"
-                   id="caretakerEmail"
-                   name="email"
-                   placeholder="e.g. segunadeyemi11@gmail.com"
-                   autocomplete="email"
-                   required>
-        </label>
-
-        <!-- PERMISSIONS -->
-        <div class="caretaker-permissions">
-
-            <h4 class="caretaker-permission-heading">
-                Permissions
-            </h4>
-
-            <!-- MAINTENANCE PERMISSION -->
-            <label class="caretaker-permission"
-                   for="maintenancePermission">
-
-                <span class="caretaker-permission-text">
-                    <strong>Manage Maintenance</strong>
-
-                    <small>
-                        View, assign, and update maintenance tickets
-                        for assigned properties.
-                    </small>
-                </span>
-
-                <input type="checkbox"
-                       id="maintenancePermission"
-                       name="maintenance"
-                       value="true"
-                       checked>
-
-                <span class="caretaker-toggle"></span>
-
-            </label>
-
-            <!-- CASH PAYMENT PERMISSION -->
-            <label class="caretaker-permission"
-                   for="cashPaymentPermission">
-
-                <span class="caretaker-permission-text">
-                    <strong>Record Cash Payments</strong>
-
-                    <small>
-                        Log physical cash or check rent receipts
-                        on behalf of the landlord.
-                    </small>
-                </span>
-
-                <input type="checkbox"
-                       id="cashPaymentPermission"
-                       name="cashPayments"
-                       value="true">
-
-                <span class="caretaker-toggle"></span>
-
-            </label>
-
-        </div>
-
-        <!-- SAFETY NOTE -->
-        <div class="caretaker-safety-note">
-
-            <i class="ph-fill ph-check-circle"></i>
-
-            <p>
-                The caretaker will only access the properties assigned
-                to them and can only perform permitted actions.
-
-                <strong>
-                    Caretakers cannot verify bank payments or manage
-                    your landlord account settings.
-                </strong>
-
-                Caretakers and tenants use one shared RentCheck mobile
-                app with role-based interfaces.
-            </p>
-
-        </div>
-
-        <!-- POPUP ACTIONS -->
-        <div class="caretaker-popup-actions">
-
-            <button type="button"
-                    class="caretaker-cancel"
-                    popovertarget="caretakerPop"
-                    popovertargetaction="hide">
-
-                Cancel
-
-            </button>
-
-            <button type="submit"
-                    class="caretaker-submit"
-                    id="sendCaretakerInvitation">
-
-                Send Invitation
-
-            </button>
-
-        </div>
-
-    </form>
-
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal hide fixed inset-0 bg-gray-500/60 z-50 items-center justify-center p-4">
+  <div class="bg-white rounded-xl shadow-xl w-[360px] px-3.5 py-3.5">
+    <div class="flex items-start gap-2 border-b border-gray-200 pb-2">
+      <div class="w-5 h-5 rounded bg-emerald-100 text-emerald-700 grid place-items-center text-[10px]">☻</div>
+      <div class="leading-tight"><div class="text-[9px] font-semibold">Edit Caretaker Access &amp; Permissions</div><div class="text-[7px] text-gray-600">Modify assigned properties, permissions, or access status</div></div>
+    </div>
+    <div class="text-[7px] font-semibold mt-2.5 mb-1">Caretaker Personal Details:</div>
+    <div class="bg-field rounded px-2 py-2 text-[7px] leading-snug"><b class="text-[8px]">Tunde Bakare</b><br>tundebakare@adeyemiestates.ng • +234 802 555 0194</div>
+    <div class="text-[7px] font-semibold mt-2.5 mb-1">Access Status:</div>
+    <div class="bg-field rounded px-2 py-2.5 text-[7px]"><b>ACTIVE</b> (Granted Mobile Access)</div>
+    <div class="text-[7px] font-semibold mt-2.5 mb-1">Assigned Properties:</div>
+    <div class="bg-field rounded px-2 py-2 grid grid-cols-2 gap-y-2 text-[6.5px]">
+      <label class="flex items-center gap-1.5"><input type="checkbox" checked class="w-2.5 h-2.5">Admiralty Towers</label>
+      <label class="flex items-center gap-1.5"><input type="checkbox" class="w-2.5 h-2.5">Wuse II Terraces</label>
+      <label class="flex items-center gap-1.5"><input type="checkbox" class="w-2.5 h-2.5">Maitama Luxury Courts</label>
+      <label class="flex items-center gap-1.5"><input type="checkbox" checked class="w-2.5 h-2.5">Victoria Crest</label>
+      <label class="flex items-center gap-1.5"><input type="checkbox" class="w-2.5 h-2.5">Ikoja GRA Executive Villas</label>
+      <label class="flex items-center gap-1.5"><input type="checkbox" class="w-2.5 h-2.5">Lekki Palm Court</label></div>
+    <div class="text-[7px] font-semibold mt-2.5 mb-1">Permission Controls:</div>
+    <label class="bg-field rounded px-2 py-2 flex justify-between items-center mb-1.5"><span class="leading-tight"><b class="block text-[7px]">Manage Maintenance</b><span class="text-[6.5px] text-gray-600">Log, triage, and update maintenance tickets on assigned estates</span></span><input type="checkbox" checked class="w-2.5 h-2.5"></label>
+    <label class="bg-field rounded px-2 py-2 flex justify-between items-center"><span class="leading-tight"><b class="block text-[7px]">Record Cash Payments</b><span class="text-[6.5px] text-gray-600">Log cash payments on-site for landlord approval</span></span><input type="checkbox" checked class="w-2.5 h-2.5"></label>
+    <div class="flex justify-end gap-2 mt-3">
+      <button onclick="closeModals()" class="border border-gray-300 rounded px-2 py-1 text-[7px]">Cancel</button>
+      <button onclick="closeModals()" class="bg-forest text-white rounded px-2 py-1 text-[7px] font-medium">Save Changes</button></div>
+  </div>
 </div>
 
-<!-- ==========================================================================
-     ADD NEW PROPERTY POPUP
-============================================================================ -->
-
-
-<div
-    id="addPropertyPop"
-    popover
-    class="modal property-modal"
-    aria-labelledby="addPropertyTitle">
-
-    <form
-        class="modal-form property-form"
-        id="addPropertyForm"
-        action="#">
-
-        <!-- POPUP HEADER -->
-        <div class="modal-head property-modal-head">
-
-            <div>
-                <h3 id="addPropertyTitle">
-                    <i class="ph ph-plus-circle"></i>
-                    Add New Property
-                </h3>
-
-                <p>Create a residential building in your portfolio</p>
-            </div>
-
-            <button
-                type="button"
-                class="modal-x"
-                popovertarget="addPropertyPop"
-                popovertargetaction="hide"
-                aria-label="Close popup">
-
-                <i class="ph ph-x"></i>
-
-            </button>
-
-        </div>
-
-        <!-- PROPERTY NAME -->
-        <label for="propertyName" class="full-width">
-            Property / Estate Name <span>*</span>
-
-            <input
-                type="text"
-                id="propertyName"
-                name="propertyName"
-                placeholder="e.g. Banana Island Waterfront Suit"
-                required>
-        </label>
-
-        <!-- LOCATION AND PROPERTY TYPE -->
-        <div class="property-form-grid">
-
-            <label for="propertyLocation">
-                Location / District <span>*</span>
-
-                <input
-                    type="text"
-                    id="propertyLocation"
-                    name="location"
-                    placeholder="e.g. Ikoyi, Lagos"
-                    required>
-            </label>
-
-            <label for="propertyType">
-                Property Type <span>*</span>
-
-                <select
-                    id="propertyType"
-                    name="propertyType"
-                    required>
-
-                    <option value="Block Of Flats">Block Of Flats</option>
-                    <option value="Luxury Terraces">Luxury Terraces</option>
-                    <option value="Detached Duplexes">Detached Duplexes</option>
-                    <option value="Estate Villas">Estate Villas</option>
-
-                </select>
-            </label>
-
-        </div>
-
-        <!-- UNIT DETAILS AND RENT -->
-        <div class="property-form-grid property-units-grid">
-
-            <label for="totalUnits">
-                Total Units <span>*</span>
-
-                <input
-                    type="number"
-                    id="totalUnits"
-                    name="totalUnits"
-                    min="1"
-                    step="1"
-                    placeholder="e.g. 6"
-                    required>
-            </label>
-
-            <label for="occupiedUnits">
-                Occupied Units <span>*</span>
-
-                <input
-                    type="number"
-                    id="occupiedUnits"
-                    name="occupiedUnits"
-                    min="0"
-                    step="1"
-                    placeholder="e.g. 5"
-                    required>
-            </label>
-
-            <label for="rentPerUnit">
-                Rent per Unit (₦) <span>*</span>
-
-                <input
-                    type="number"
-                    id="rentPerUnit"
-                    name="rentPerUnit"
-                    min="0"
-                    step="1000"
-                    placeholder="e.g. 3000000"
-                    required>
-            </label>
-
-        </div>
-
-        <!-- ASSIGN CARETAKER -->
-        <label for="siteCaretaker" class="full-width">
-            Assign Site Caretaker (Optional)
-
-            <select
-                id="siteCaretaker"
-                name="caretaker">
-
-                <option value="">None</option>
-
-                <option value="tunde-bakare">
-                    Tunde Bakare (ACTIVE)
-                </option>
-
-                <option value="halima-danjuma">
-                    Halima Danjuma (PENDING)
-                </option>
-
-            </select>
-        </label>
-
-        <!-- FORM ACTIONS -->
-        <div class="property-popup-actions">
-
-            <button
-                type="button"
-                class="property-cancel"
-                popovertarget="addPropertyPop"
-                popovertargetaction="hide">
-
-                Cancel
-
-            </button>
-
-            <button
-                type="submit"
-                class="property-save"
-                id="savePropertyBtn">
-
-                Save &amp; Create Property
-
-            </button>
-
-        </div>
-
-    </form>
-
+<!-- INVITE MODAL -->
+<div id="inviteModal" class="modal hide fixed inset-0 bg-gray-500/60 z-50 items-center justify-center p-4">
+  <div class="bg-white rounded-xl shadow-xl w-[360px] px-4 py-4">
+    <div class="text-[9px] font-semibold leading-tight">Invitation &amp; Access Record</div>
+    <div class="text-[8px] text-gray-700 mb-2">Shared RentCheck Mobile App Credentials</div>
+    <div class="bg-field rounded-lg px-3 py-3 text-[7px] space-y-3">
+      <div class="flex justify-between"><span>Caretaker Name:</span><span>Tunde Bakare</span></div>
+      <div class="flex justify-between"><span>Email/<br>Phone</span><span class="text-right">tunde.bakare@adeyemiestates.ng<br>(+234 802 555 0194)</span></div>
+      <div class="flex justify-between"><span>Assigned Properties:</span><span>Victoria Crest, Admiralty Towers</span></div>
+      <div class="flex justify-between"><span>Onboarded Date:</span><span>Oct 12, 2026</span></div>
+      <div class="flex justify-between items-center"><span>Current Status:</span><span class="bg-emerald-200 text-emerald-800 rounded-sm px-1.5 py-0.5">Active</span></div>
+      <div><div class="font-semibold mb-1">Shared Mobile App Invite URL:</div>
+        <div class="flex items-center gap-2 bg-white rounded px-2 py-1.5"><span>🔗</span>
+          <input id="inviteUrl" readonly class="flex-1 text-[6.5px] text-gray-500 outline-none" value="https://rentcheck.app/invite/caretaker/RC-CTR-7M42QW">
+          <button onclick="navigator.clipboard.writeText(document.getElementById('inviteUrl').value)" class="bg-forest text-white rounded px-1.5 py-1 text-[6.5px]">Copy Link</button></div></div>
+    </div>
+    <div class="flex justify-end gap-2 mt-3">
+      <button class="bg-red-700 text-white rounded px-2 py-1 text-[7px] font-medium">Revoke Link</button>
+      <button onclick="closeModals()" class="bg-forest text-white rounded px-2 py-1 text-[7px] font-medium">Close</button></div>
+  </div>
 </div>
 
-
-<!-- ADD TENANT POPUP -->
-<div
-    id="tenantPop"
-    popover
-    class="tenant-onboard-pop"
-    aria-labelledby="tenantOnboardTitle">
-
-    <form class="tenant-onboard-form" action="#">
-
-        <!-- POPUP HEADER -->
-        <div class="tenant-onboard-header">
-            <div class="tenant-onboard-heading">
-                <span class="tenant-onboard-icon">
-                    <i class="ph ph-user-plus"></i>
-                </span>
-
-                <div>
-                    <h2 id="tenantOnboardTitle">Onboard New Tenant</h2>
-                    <p>Assign unit and generate digital lease agreement</p>
-                </div>
-            </div>
-
-            <button
-                type="button"
-                class="tenant-onboard-close"
-                popovertarget="tenantPop"
-                popovertargetaction="hide"
-                aria-label="Close popup">
-                <i class="ph ph-x"></i>
-            </button>
-        </div>
-
-        <div class="tenant-onboard-divider"></div>
-
-        <!-- FULL LEGAL NAME -->
-        <div class="tenant-form-group tenant-full-width">
-            <label for="tenantLegalName">Full Legal Name</label>
-
-            <input
-                type="text"
-                id="tenantLegalName"
-                name="tenantName"
-                placeholder="e.g. Sanusi Ibrahim"
-                list="tenantNameSuggestions"
-                required>
-
-            <datalist id="tenantNameSuggestions">
-                <option value="Tunde Bakare">
-                <option value="Zainab Musa">
-                <option value="Emeka Nwachukwu">
-                <option value="Chinedu Okafor">
-            </datalist>
-        </div>
-
-        <!-- RENT AND UNIT -->
-        <div class="tenant-form-grid">
-
-            <div class="tenant-form-group">
-                <label for="tenantRent">Agreed Rent (₦ / Year)</label>
-
-                <input
-                    type="number"
-                    id="tenantRent"
-                    name="annualRent"
-                    placeholder="e.g. 2,500,000"
-                    min="0"
-                    required>
-            </div>
-
-            <div class="tenant-form-group">
-                <label for="tenantUnit">Select Vacant Unit</label>
-
-                <select id="tenantUnit" name="tenantUnit" required>
-                    <option value="">Select a vacant unit</option>
-                    <option value="Admiralty Towers - Flat B">
-                        Admiralty Towers · Flat B
-                    </option>
-                </select>
-            </div>
-
-            <!-- PHONE AND CAUTION DEPOSIT -->
-            <div class="tenant-form-group">
-                <label for="tenantPhone">WhatsApp Phone</label>
-
-                <input
-                    type="tel"
-                    id="tenantPhone"
-                    name="tenantPhone"
-                    placeholder="e.g. 0803 123 4567"
-                    required>
-            </div>
-
-            <div class="tenant-form-group">
-                <label for="tenantDeposit">Caution Deposit (10% Auto)</label>
-
-                <input
-                    type="text"
-                    id="tenantDeposit"
-                    placeholder="10% Calculated"
-                    readonly>
-            </div>
-
-        </div>
-
-        <!-- INFORMATION NOTICE -->
-        <div class="tenant-onboard-notice">
-            <span class="tenant-notice-icon">
-                <i class="ph-fill ph-check-circle"></i>
-            </span>
-
-            <p>
-                Submitting will automatically issue a digital RentCheck
-                receipt and log in procedures to the tenant's email
-                and WhatsApp.
-            </p>
-        </div>
-
-        <!-- FOOTER BUTTONS -->
-        <div class="tenant-onboard-actions">
-            <button
-                type="button"
-                class="tenant-cancel-btn"
-                popovertarget="tenantPop"
-                popovertargetaction="hide">
-                Cancel
-            </button>
-
-            <button type="button" class="tenant-submit-btn">
-                Onboard
-            </button>
-        </div>
-
-    </form>
+<!-- SIGN OUT MODAL -->
+<div id="signoutModal" class="modal hide fixed inset-0 bg-gray-500/60 z-50 items-center justify-center p-4">
+  <div class="bg-white rounded-md shadow-xl px-6 py-3 text-center">
+    <div class="text-[7px] font-medium mb-2">Are You Sure You Want To Sign Out?</div>
+    <div class="flex justify-center gap-5">
+      <button onclick="closeModals()" class="border border-gray-400 rounded-sm px-2 py-0.5 text-[7px]">Cancel</button>
+      <button onclick="closeModals()" class="bg-red-700 text-white rounded-sm px-2 py-0.5 text-[7px] font-medium">Confirm</button></div>
+  </div>
 </div>
 
-
+<script>
+const tabs=document.querySelectorAll('[data-tab]'),panes=document.querySelectorAll('.tab');
+function showTab(n){tabs.forEach(t=>t.classList.toggle('on',t.dataset.tab===n));panes.forEach(p=>p.classList.toggle('hide',p.id!=='tab-'+n));}
+tabs.forEach(t=>t.onclick=()=>showTab(t.dataset.tab));
+function openModal(id){const m=document.getElementById(id);m.classList.remove('hide');m.style.display='flex';}
+function closeModals(){document.querySelectorAll('.modal').forEach(m=>{m.classList.add('hide');m.style.display='none'});}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+function showView(v){document.getElementById('v-settings').classList.toggle('hide',v!=='settings');document.getElementById('v-caretakers').classList.toggle('hide',v!=='caretakers');
+ document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('on',n.dataset.nav===(v==='settings'?'settings':'caretakers')));}
+document.querySelectorAll('.nav-item').forEach(n=>n.onclick=e=>{e.preventDefault();if(n.dataset.nav==='caretakers')showView('caretakers');if(n.dataset.nav==='settings')showView('settings');});
+document.getElementById('goSettings').onclick=e=>{e.preventDefault();showView('settings');showTab('team');};
+showView('settings');
+</script>
 </body>
 </html>
