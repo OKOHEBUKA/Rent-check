@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RentCheck | Password Changed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css"
+    />
+    <link rel="stylesheet" href="successful-styles.css" />
+  </head>
+
+  <body>
+    <main class="auth-container">
+      <!-- Left side -->
+      <section class="auth-left">
+            <div class="left-content">
+          <a class="logo">
+           <div class="logo-content">
+            <img src="image 1.png" alt="" class="logo-image" />
+           </div>
+          </a>
+
+          <div class="hero-content">
+            <p class="hero-badge">
+              Built specifically for Nigerian Landlords &amp; Estates
+            </p>
+            <h1 class="hero-heading">
+              Stop tracking multi-million Naira rent on paper &amp; WhatsApp.
+            </h1>
+            <p class="hero-paragraph">
+              Eliminate blind spots across your residential portfolio. RentCheck
+              unifies property records, automates tenant receipts, dispatches
+              artisan tickets, and recovers arrears across Lagos and Abuja
+              estates.
+            </p>
+          </div>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <h4 class="info-card-title info-card-title--problem">
+                <i class="ph ph-x-circle"></i>
+                Scattered Legacy Recordkeeping
+              </h4>
+              <ul class="info-card-list">
+                <li>Bank transfer screenshots lost in chat logs</li>
+                <li>Forgotten rent renewal dates &amp; untracked arrears</li>
+                <li>Verbal maintenance quotes with zero audit trail</li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <h4 class="info-card-title info-card-title--solution">
+                <i class="ph-fill ph-check-circle"></i>
+                Scattered Legacy Recordkeeping
+              </h4>
+              <ul class="info-card-list">
+                <li>Live Naira ledger synced across all 6 estates</li>
+                <li>Automated WhatsApp notices &amp; digital PDF receipts</li>
+                <li>Verified local artisan dispatch &amp; cost controls</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="left-divider"></div>
+      </section>
+
+      <!-- Right side -->
+      <section class="auth-right">
+        <div class="success-wrapper">
+        <img src="carbon_password@2x.png" alt="" class="success-key" />
+
+          <h2 class="success-title">Password Changed Successfully</h2> 
+
+          <a href="#" class="back-button">
+            <i class="ph ph-arrow-left"></i>
+            Back To Sign in
+          </a>
+        </div>
+      </section>
+    </main>
+      <script>
+  // Clear the contact saved during password recovery
+  sessionStorage.removeItem("recoveryContact");
+
+  // Stop the Back button from returning to the password form
+  history.replaceState(null, "", location.href);
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) location.reload();
+  });
+</script>
+  </body>
+</html>
