@@ -2,6 +2,7 @@
 /* =========================================================
    1. LOGIN PAGE ELEMENTS
    This section runs only when the login form exists.
+   Needs api.js to be loaded first.
    ========================================================= */
 
 const loginForm = document.getElementById("loginForm");
@@ -30,6 +31,7 @@ if (loginForm) {
 
         const emailBox = emailInput.parentElement;
         const passwordBox = passwordInput.parentElement;
+        const submitBtnHTML = submitBtn.innerHTML; // original button content (text and arrow icon)
 
 
         // SHOW ERROR MESSAGE
@@ -136,7 +138,7 @@ if (loginForm) {
 
 
         // LOGIN FORM SUBMISSION
-        loginForm.addEventListener("submit", function (event) {
+        loginForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
@@ -171,8 +173,29 @@ if (loginForm) {
             submitBtn.textContent = "Please wait...";
 
 
-            // TEMPORARY FRONTEND SIMULATION
-            setTimeout(function () {
+            // SEND DETAILS TO THE BACKEND
+            // "await" waits for the backend to reply before the next line runs
+            try {
+
+                const data = await api("/auth/login", "POST", {
+                    identifier: emailInput.value.trim(),
+                    password: passwordInput.value
+                });
+
+
+                // THE WEBSITE IS FOR LANDLORDS ONLY
+                // Tenants and caretakers use the mobile app, so nothing is saved for them
+                if (data.user.role !== "landlord") {
+                    showError(emailBox, emailError, "Landlord accounts only. Please use the RentCheck app.");
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = submitBtnHTML;
+                    return;
+                }
+
+
+                // SAVE LOGIN DETAILS
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("user", JSON.stringify(data.user));
 
                 submitBtn.textContent = "Signed in successfully!";
 
@@ -180,7 +203,19 @@ if (loginForm) {
                     window.location.href = "dashboard.html";
                 }, 1000);
 
-            }, 1200);
+            } catch (error) {
+
+                if (error.status === 401) {
+                    // Wrong email or password
+                    showError(passwordBox, passwordError, error.message);
+                } else {
+                    alert(error.message);
+                }
+
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = submitBtnHTML;
+
+            }
 
         });
 
