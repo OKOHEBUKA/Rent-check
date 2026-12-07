@@ -121,5 +121,104 @@
         </div>
       </section>
     </main>
+    <script>
+  const form = document.querySelector(".recovery-card");
+  const boxes = document.querySelectorAll(".otp-input");
+  const contactText = document.querySelector(".recovery-email");
+  const timer = document.getElementById("timer");
+  const resend = document.getElementById("resend");
+
+  // Change this to your create password page's file name
+  const NEXT_PAGE = "Createpassword.html";
+
+  // Show where the code was sent
+  const contact = sessionStorage.getItem("recoveryContact");
+  if (contact) contactText.textContent = contact + ".";
+
+  function showError(message) {
+    let error = form.querySelector(".form-error");
+    if (!error) {
+      error = document.createElement("p");
+      error.className = "form-error";
+      error.setAttribute("role", "alert");
+      form.appendChild(error);
+    }
+    error.textContent = message;
+  }
+
+  function clearError() {
+    const error = form.querySelector(".form-error");
+    if (error) error.remove();
+  }
+
+  // OTP boxes: move forward as you type, back on backspace, support paste
+  boxes.forEach((box, i) => {
+    box.addEventListener("input", () => {
+      box.value = box.value.replace(/\D/g, "");
+      if (box.value && i < boxes.length - 1) boxes[i + 1].focus();
+    });
+
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace" && !box.value && i > 0) boxes[i - 1].focus();
+    });
+
+    box.addEventListener("paste", (e) => {
+      e.preventDefault();
+      const digits = e.clipboardData
+        .getData("text")
+        .replace(/\D/g, "")
+        .slice(0, boxes.length);
+      digits.split("").forEach((d, n) => (boxes[n].value = d));
+      boxes[Math.min(digits.length, boxes.length - 1)].focus();
+    });
+  });
+
+  boxes[0].focus();
+
+  // Resend countdown
+  let seconds = 59;
+  let countdown;
+
+  function startCountdown() {
+    seconds = 59;
+    timer.textContent = seconds + "s";
+    resend.classList.remove("active");
+    clearInterval(countdown);
+
+    countdown = setInterval(() => {
+      seconds--;
+      timer.textContent = seconds + "s";
+      if (seconds <= 0) {
+        clearInterval(countdown);
+        resend.classList.add("active");
+      }
+    }, 1000);
+  }
+
+  resend.addEventListener("click", () => {
+    if (seconds > 0) return;
+    boxes.forEach((box) => (box.value = ""));
+    boxes[0].focus();
+    clearError();
+    startCountdown();
+  });
+
+  startCountdown();
+
+  // Verify code
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    clearError();
+
+    const code = Array.from(boxes).map((box) => box.value).join("");
+
+    if (code.length < boxes.length) {
+      showError("Enter all 6 digits of the code.");
+      return;
+    }
+
+    window.location.href = NEXT_PAGE;
+  });
+  </script>
   </body>
 </html>

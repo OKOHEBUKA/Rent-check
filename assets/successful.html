@@ -93,5 +93,15 @@
         </div>
       </section>
     </main>
+      <script>
+  // Clear the contact saved during password recovery
+  sessionStorage.removeItem("recoveryContact");
+
+  // Stop the Back button from returning to the password form
+  history.replaceState(null, "", location.href);
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) location.reload();
+  });
+</script>
   </body>
 </html>
