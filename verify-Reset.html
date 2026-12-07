@@ -142,5 +142,69 @@
         </div>
       </section>
     </main>
+    <script>
+  const form = document.querySelector(".recovery-card");
+  const newPassword = document.getElementById("new-password");
+  const confirmPassword = document.getElementById("confirm-password");
+
+  // Change this to your success page's file name
+  const NEXT_PAGE = "Passwordchanged.html";
+
+  function showError(message) {
+    let error = form.querySelector(".form-error");
+    if (!error) {
+      error = document.createElement("p");
+      error.className = "form-error";
+      error.setAttribute("role", "alert");
+      form.appendChild(error);
+    }
+    error.textContent = message;
+  }
+
+  function clearError() {
+    const error = form.querySelector(".form-error");
+    if (error) error.remove();
+  }
+
+  // Show / hide password
+  document.querySelectorAll(".toggle-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = button.parentElement.querySelector("input");
+      const icon = button.querySelector("i");
+      const showing = input.type === "text";
+
+      input.type = showing ? "password" : "text";
+      icon.className = showing ? "ph ph-eye-slash" : "ph ph-eye";
+      button.setAttribute(
+        "aria-label",
+        showing ? "Show password" : "Hide password",
+      );
+    });
+  });
+
+  // Clear the error as soon as the user edits a field
+  [newPassword, confirmPassword].forEach((field) =>
+    field.addEventListener("input", clearError),
+  );
+
+  // Validate and continue
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    clearError();
+
+    if (newPassword.value.length < 8) {
+      showError("Password must be at least 8 characters.");
+      return;
+    }
+
+    if (newPassword.value !== confirmPassword.value) {
+      showError("Passwords do not match.");
+      return;
+    }
+
+    sessionStorage.removeItem("recoveryContact");
+    window.location.href = NEXT_PAGE;
+  });
+</script>
   </body>
 </html>
