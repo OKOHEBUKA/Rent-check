@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentCheck - Settings &amp; Account Controls</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="layout">
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>
+    <div><div class="brand-name">Rent<span>Check</span></div><div class="brand-sub">PROPTECH COMMAND</div></div>
+  </div>
+  <div class="sync-box"><span class="dot"></span>
+    <div><div class="sync-title">Unified Sync Active</div><div class="sync-sub">Lagos &amp; Abuja Portfolios</div></div></div>
+  <nav class="nav">
+    <a href="#" class="nav-item" data-nav="dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+    <a href="#" class="nav-item" data-nav="properties"><span class="nav-icon">▤</span><span>Properties & Units</span><span class="badge-count">6</span></a>
+    <a href="#" class="nav-item" data-nav="tenants"><span class="nav-icon">☺</span><span>Tenants</span><span class="nav-note">28 Active</span></a>
+    <a href="#" class="nav-item" data-nav="caretakers"><span class="nav-icon">☻</span><span>Caretakers</span><span class="tag tag-green">Active</span></a>
+    <a href="#" class="nav-item" data-nav="payments"><span class="nav-icon">▭</span><span>Payments</span><span class="tag tag-green">Budget</span></a>
+    <a href="#" class="nav-item" data-nav="maintenance"><span class="nav-icon">✎</span><span>Maintenance</span><span class="tag tag-amber">Open</span></a>
+    <a href="#" class="nav-item" data-nav="notices"><span class="nav-icon">♪</span><span>Notices & Letters</span><span class="pill-purple"></span></a>
+    <a href="#" class="nav-item" data-nav="settings"><span class="nav-icon">⚙</span><span>Settings</span></a>
+  </nav>
+  <div class="user-card">
+    <div class="avatar">BA</div>
+    <div><div class="user-name" id="userName">Chief Babatunde Adeyemi</div><div class="user-sub">Adeyemi Estate Holdings</div></div>
+  </div>
+  <button class="sidebar-signout" data-open="signoutModal">⇥ Sign Out</button>
+</aside>
+
+<div class="content">
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <button class="btn-outline-sm">▤ All properties &nbsp;(6 Estates • 42 Units)</button>
+  <input class="search" placeholder="Search tenant, unit, receipt...">
+  <span class="bell">🔔︎<i></i></span>
+  <button class="btn btn-dark">⊕ Record Payment</button>
+  <button class="btn btn-light">♙ Add Tenant</button>
+  <button class="btn btn-white">♙ Add Caretaker</button>
+</header>
+
+<main id="v-settings" class="page">
+  <div class="page-head">
+    <div><h1>Settings &amp; Account Controls</h1>
+    <p>Landlord profile, NUBAN collection accounts, reminder triggers, and caretaker user management</p></div>
+    <button class="btn btn-dark">+ &nbsp;Assign Caretaker To Site</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="profile">Landlord Profile</button>
+    <button class="tab-btn" data-tab="bank">Bank Account (NUBAN)</button>
+    <button class="tab-btn" data-tab="reminders">Reminders Engine</button>
+    <button class="tab-btn" data-tab="team">Team &amp; Caretakers Sync</button>
+    <button class="tab-btn danger" data-tab="signout">Session/Sign Out</button>
+  </div>
+
+  <section id="tab-profile" class="tab card">
+    <div class="eyebrow">LANDLORD INFORMATIONS</div>
+    <form id="profileForm" novalidate>
+    <div class="form-grid">
+      <div class="col">
+        <div><div class="label">Full Legal Names</div><input class="field" name="fullName" value="Babatunde Adeyemi"></div>
+        <div><div class="label">Phone Number</div><input class="field" name="phone" value="08012534564"></div>
+        <div><div class="label">Email</div><input class="field" name="email" value="babatundeproperties@gmail.com"></div>
+      </div>
+      <div class="col">
+        <div><div class="label">Title</div>
+          <select class="field field-sm" name="title"><option>Chief</option><option>Mr</option><option>Mrs</option><option>Dr</option></select></div>
+        <div><div class="label">Portfolio Title</div><input class="field" name="portfolio" value="Babatunde Arena"></div>
+      </div>
+    </div>
+    <div class="error" id="profileError"></div>
+    <div class="right mt"><button type="submit" class="btn btn-dark">Save Details</button></div>
+    </form>
+  </section>
+
+  <section id="tab-bank" class="tab card card-bank hidden">
+    <h3>Rent Settlement Accounts (NUBAN)</h3>
+    <div class="row-box">
+      <div><div class="row-title">Guaranty Trust Bank (GTBank) • 0148293112</div><div class="row-sub">Adeyemi Estate Holdings • Lagos Properties Settlement</div></div>
+      <span class="chip chip-green">PRIMARY</span></div>
+    <div class="row-box">
+      <div><div class="row-title">Zenith Bank Plc • 1019848271</div><div class="row-sub">Adeyemi Estate Holdings • Abuja Properties Settlement</div></div>
+      <span class="chip chip-white">Active</span></div>
+  </section>
+
+  <section id="tab-reminders" class="tab card card-reminders hidden">
+    <h3>Automated Reminders &amp; WhatsApp Triggers</h3>
+    <label class="row-box check-row">Send automated WhatsApp reminder 14 days before rent due date <input type="checkbox" id="remRent" checked></label>
+    <label class="row-box check-row">Notify landlord immediately when a caretaker logs a cash payment <input type="checkbox" id="remCash" checked></label>
+    <button class="btn btn-dark mt" id="saveReminders">Save Changes</button>
+  </section>
+
+  <section id="tab-team" class="tab card hidden">
+    <h3 class="h-sm">User Management Sync</h3>
+    <div class="grid-row grid-head"><div>CARETAKERS</div><div>ASSIGNED PROPERTIES</div><div>STATUS</div></div>
+    <div class="grid-row grid-body"><div class="strong">Tunde Bakare (tunde.bakare@adeyemiestates.ng)</div><div class="muted" data-props="tunde">Admiralty Towers, Victoria Crest</div><div><span class="chip chip-green" data-status="tunde">Active</span></div></div>
+    <div class="grid-row grid-body"><div class="strong">Halima Danjuma (halima.d@adeyemiestates.ng)</div><div class="muted">Maitama Luxury Courts</div><div><span class="chip chip-amber">Pending</span></div></div>
+    <div class="right link-row"><a href="#" data-open="editModal">View &amp; Edit Caretaker Access →</a></div>
+    <div class="right link-row muted"><a href="#" data-open="inviteModal">🔗 View Link</a></div>
+  </section>
+
+  <section id="tab-signout" class="tab card card-signout hidden">
+    <button class="btn-signout" data-open="signoutModal">⇥ Sign Out</button>
+    <p>You Are About To Sign Out of Your Property Portfolio</p>
+  </section>
+</main>
+
+<main id="v-caretakers" class="page hidden">
+  <div class="page-head">
+    <div><h1>Caretaker &amp; Status</h1><p>View Onboarded/Assigned Caretakers</p></div>
+    <button class="btn btn-dark">+ &nbsp;Assign Caretaker To Site</button>
+  </div>
+  <div class="tabs"><span class="tab-btn active">Team &amp; Caretakers Sync</span></div>
+  <section class="card">
+    <h3 class="h-sm">User Management Sync</h3>
+    <div class="grid-row grid-head"><div>CARETAKERS</div><div>ASSIGNED PROPERTIES</div><div>STATUS</div></div>
+    <div class="grid-row grid-body"><div class="strong">Tunde Bakare (tunde.bakare@adeyemiestates.ng)</div><div class="muted">Admiralty Towers, Victoria Crest</div><div><span class="chip chip-green">Active</span></div></div>
+    <div class="grid-row grid-body"><div class="strong">Halima Danjuma (halima.d@adeyemiestates.ng)</div><div class="muted">Maitama Luxury Courts</div><div><span class="chip chip-amber">Pending</span></div></div>
+    <div class="right link-row muted"><a href="#" id="goSettings">Go To <b>Settings</b> To View/Edit Caretaker Access →</a></div>
+  </section>
+</main>
+</div>
+</div>
+
+<div id="editModal" class="modal">
+  <div class="modal-box modal-lg">
+    <div class="modal-head"><div class="modal-icon">☻</div>
+      <div><div class="modal-title">Edit Caretaker Access &amp; Permissions</div><div class="modal-sub">Modify assigned properties, permissions, or access status</div></div></div>
+    <div class="m-label">Caretaker Personal Details:</div>
+    <div class="m-box"><b>Tunde Bakare</b><br>tundebakare@adeyemiestates.ng • +234 802 555 0194</div>
+    <div class="m-label">Access Status:</div>
+    <div class="m-box" id="accessStatus"><b>ACTIVE</b> (Granted Mobile Access)</div>
+    <div class="m-label">Assigned Properties:</div>
+    <div class="m-box props" id="propsBox">
+      <label><input type="checkbox" value="Admiralty Towers" checked>Admiralty Towers</label>
+      <label><input type="checkbox" value="Wuse II Terraces">Wuse II Terraces</label>
+      <label><input type="checkbox" value="Maitama Luxury Courts">Maitama Luxury Courts</label>
+      <label><input type="checkbox" value="Victoria Crest" checked>Victoria Crest</label>
+      <label><input type="checkbox" value="Ikoja GRA Executive Villas">Ikoja GRA Executive Villas</label>
+      <label><input type="checkbox" value="Lekki Palm Court">Lekki Palm Court</label>
+    </div>
+    <div class="m-label">Permission Controls:</div>
+    <label class="m-box perm"><span><b>Manage Maintenance</b><small>Log, triage, and update maintenance tickets on assigned estates</small></span><input type="checkbox" id="permMaint" checked></label>
+    <label class="m-box perm"><span><b>Record Cash Payments</b><small>Log cash payments on-site for landlord approval</small></span><input type="checkbox" id="permCash" checked></label>
+    <div class="modal-actions">
+      <button class="m-btn m-cancel" data-close>Cancel</button>
+      <button class="m-btn m-dark" id="saveCaretaker">Save Changes</button></div>
+  </div>
+</div>
+
+<div id="inviteModal" class="modal">
+  <div class="modal-box modal-lg">
+    <div class="modal-title">Invitation &amp; Access Record</div>
+    <div class="modal-sub mb">Shared RentCheck Mobile App Credentials</div>
+    <div class="m-box invite">
+      <div class="kv"><span>Caretaker Name:</span><span>Tunde Bakare</span></div>
+      <div class="kv"><span>Email/<br>Phone</span><span class="ta-right">tunde.bakare@adeyemiestates.ng<br>(+234 802 555 0194)</span></div>
+      <div class="kv"><span>Assigned Properties:</span><span data-props="tunde">Victoria Crest, Admiralty Towers</span></div>
+      <div class="kv"><span>Onboarded Date:</span><span>Oct 12, 2026</span></div>
+      <div class="kv"><span>Current Status:</span><span class="chip chip-green" data-status="tunde">Active</span></div>
+      <div><div class="strong mb-s">Shared Mobile App Invite URL:</div>
+        <div class="url-box"><span>🔗</span><input id="inviteUrl" readonly value="https://rentcheck.app/invite/caretaker/RC-CTR-7M42QW">
+          <button class="m-btn m-dark" id="copyLink">Copy Link</button></div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="m-btn m-red" id="revokeLink">Revoke Link</button>
+      <button class="m-btn m-dark" data-close>Close</button></div>
+  </div>
+</div>
+
+<div id="signoutModal" class="modal">
+  <div class="modal-box modal-sm">
+    <div class="confirm-text">Are You Sure You Want To Sign Out?</div>
+    <div class="confirm-actions">
+      <button class="m-btn m-cancel" data-close>Cancel</button>
+      <button class="m-btn m-red" id="confirmSignout">Confirm</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="settings.js"></script>
+</body>
+</html>
