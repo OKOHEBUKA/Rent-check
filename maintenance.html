@@ -14,7 +14,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
     <link href="./css/output.css" rel="stylesheet">
-    <script src="dashboard.js" defer></script>
+    <script src="js/api.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/maintenance.js" defer></script>
 </head>
 
 <body>
@@ -37,7 +40,7 @@
         <span class="sync-dot"></span>
         <div>
             <strong>Unified Sync Active</strong>
-            <span>Lagos &amp; Abuja Portfolios</span>
+            <span>Lagos &amp; Aubja Portfolios</span>
         </div>
     </div>
 
@@ -74,7 +77,7 @@
         <a href="maintenance.html" class="nav-item active">
             <i class="ph ph-wrench"></i>
             <span class="nav-label">Maintenance</span>
-            <span class="chip chip-amber">4 Open</span>
+            <span class="chip chip-amber">2 Open</span>
         </a>
 
         <a href="notice.letters.html" class="nav-item">
@@ -125,30 +128,61 @@
                 <i class="ph ph-caret-down"></i>
             </summary>
             <ul class="estate-menu">
-                <li>All properties</li>
-                <li>Admiralty Towers</li>
-                <li>Maitama Heights</li>
-                <li>Lekki Gardens Ph. 2</li>
-                <li>Ikeja GRA Court</li>
-                <li>Garki Grove, Abuja</li>
-                <li>Victoria Crest</li>
-            </ul>
+                    <li data-estate="all">All properties</li>
+                    <li data-estate="admiralty-towers">Admiralty Towers</li>
+                    <li data-estate="maitama-luxury-courts">Maitama Luxury Courts</li>
+                    <li data-estate="victoria-crest">Victoria Crest</li>
+                    <li data-estate="wuse-ii-terraces">Wuse II Terraces</li>
+                    <li data-estate="lekki-palm-court">Lekki Palm Court</li>
+                    <li data-estate="ikeja-gra-executive-villas">Ikeja GRA Executive Villas</li>
+                </ul>
         </details>
 
-        <label class="search">
-            <i class="ph ph-magnifying-glass"></i>
-            <input type="search" placeholder="Search tenant, unit, receipt....." autocomplete="off">
-        </label>
+        <div class="global-search">
+            <label class="search" for="propertySearch">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="search" id="propertySearch" placeholder="Search tenant, unit, receipt....." autocomplete="off">
+            </label>
+            <div class="search-results" id="globalSearchResults" role="listbox" aria-label="Search results" hidden></div>
+        </div>
 
-        <details class="bell">
+                  
+<!-- ===================== NOTIFICATION SYSTEM ===================== -->
+
+        <details class="bell" id="notificationBell">
+
             <summary class="icon-btn" aria-label="Notifications">
                 <i class="ph ph-bell"></i>
-                <span class="bell-badge">2</span>
+                <span class="bell-badge" id="notificationCount">0</span>
             </summary>
+
             <div class="bell-panel">
-                <p><i class="ph ph-clock"></i> Chinedu Okafor's rent is due in 3 days.</p>
-                <p><i class="ph ph-warning"></i> Borehole pump failure reported at Admiralty Towers.</p>
+
+                <div class="notification-header">
+                    <div>
+                        <h3>Notifications</h3>
+                        <p id="notificationSummary">You have no new notifications</p>
+                    </div>
+
+                    <button type="button" id="markAllRead">
+                        Mark all as read
+                    </button>
+                </div>
+
+                <div class="notification-list" id="notificationList">
+
+                    <!-- JavaScript will display notifications here -->
+
+                </div>
+
+                <div class="notification-footer">
+                    <button type="button" id="clearNotifications">
+                        Clear all notifications
+                    </button>
+                </div>
+
             </div>
+
         </details>
 
         <!-- These three buttons open the pop-up forms at the bottom of this file -->
@@ -175,19 +209,28 @@
 
         <button
             type="button"
-            popovertarget="addPropertyPop"
+            popovertarget="maintenanceTicketPop"
             class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#173f35] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#155b4a]">
 
             <i class="ph ph-plus"></i>
-            Add New Property
+            Log Maintenance Ticket
 
         </button>
 
     </div>
 
+    <!-- FILTER TABS -->
+    <div class="mb-6 flex flex-wrap gap-2">
+        <button type="button" data-maintenance-filter="all" class="rounded-md border border-gray-200 bg-[#173f35] px-3 py-1.5 text-xs font-medium text-white transition">All Tickets</button>
+        <button type="button" data-maintenance-filter="open" class="rounded-md border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50">Open</button>
+        <button type="button" data-maintenance-filter="in progress" class="rounded-md border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50">In Progress</button>
+        <button type="button" data-maintenance-filter="scheduled" class="rounded-md border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50">Scheduled</button>
+        <button type="button" data-maintenance-filter="completed" class="rounded-md border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50">Completed</button>
+    </div>
+
 
     <!-- MAINTENANCE TICKETS GRID -->
-    <div class="grid w-full min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
+    <div id="maintenanceGrid" class="grid w-full min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
 
 
         <!-- ===================== URGENT TICKET ===================== -->
@@ -399,12 +442,29 @@
             Select Tenant
             <select name="tenant" required>
                 <option value="">Select a tenant</option>
-                <option value="tunde">Tunde Bakare (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="zainab">Zainab Musa (Maitama Heights • Suite 2A)</option>
-                <option value="emeka">Emeka Nwachukwu (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="funmilayo">Funmilayo Adeyinka (Ikeja GRA Court • Flat 3B)</option>
-                <option value="ibrahim">Ibrahim Danjuma (Garki Grove, Abuja • Duplex 5)</option>
-                <option value="chioma">Chioma Umeh (Admiralty Towers • Flat 2A)</option>
+                <option value="tenant-tunde-bakare">
+                    Tunde Bakare (Victoria Crest • Flat 3A)
+                </option>
+
+                <option value="tenant-zainab-musa">
+                    Zainab Musa (Wuse II Terraces • Unit 5)
+                </option>
+
+                <option value="tenant-emeka-nwachukwu">
+                    Emeka Nwachukwu (Lekki Palm Court • Flat B1)
+                </option>
+
+                <option value="tenant-chinedu-okafor">
+                    Chinedu Okafor (Admiralty Towers • Flat A2)
+                </option>
+
+                <option value="tenant-funmilayo-adeyinka">
+                    Funmilayo Adeyinka (Ikeja GRA Executive Villas • Flat 3B)
+                </option>
+
+                <option value="tenant-amina-abdullahi">
+                    Amina Abdullahi (Maitama Luxury Courts • Duplex 4)
+                </option>
             </select>
         </label>
 
@@ -906,7 +966,7 @@
     class="tenant-onboard-pop"
     aria-labelledby="tenantOnboardTitle">
 
-    <form class="tenant-onboard-form" action="#">
+   <form class="tenant-onboard-form" id="tenantOnboardForm" action="#">
 
         <!-- POPUP HEADER -->
         <div class="tenant-onboard-header">
@@ -951,6 +1011,42 @@
                 <option value="Emeka Nwachukwu">
                 <option value="Chinedu Okafor">
             </datalist>
+        </div>
+
+        <!-- Tenancy Start Date -->
+        <div class="tenant-form-group">
+            <label for="tenancyStartDate">Tenancy Start Date</label>
+            <input
+                type="date"
+                id="tenancyStartDate"
+                name="tenancyStartDate"
+                required
+            >
+        </div>
+
+        <!-- Tenancy End Date -->
+        <div class="tenant-form-group">
+            <label for="tenancyEndDate">Tenancy End Date</label>
+            <input
+                type="date"
+                id="tenancyEndDate"
+                name="tenancyEndDate"
+                required
+            >
+        </div>
+
+        <!-- Annual Service Charge -->
+        <div class="tenant-form-group">
+            <label for="tenantServiceCharge">Annual Service Charge (₦)</label>
+            <input
+                type="number"
+                id="tenantServiceCharge"
+                name="serviceCharge"
+                min="0"
+                step="0.01"
+                placeholder="Enter service charge"
+                value="0"
+            >
         </div>
 
         <!-- RENT AND UNIT -->
@@ -1026,7 +1122,7 @@
                 Cancel
             </button>
 
-            <button type="button" class="tenant-submit-btn">
+            <button type="submit" class="tenant-submit-btn">
                 Onboard
             </button>
         </div>
@@ -1034,6 +1130,68 @@
     </form>
 </div>
 
+<!-- LOG MAINTENANCE TICKET POPUP -->
+<div id="maintenanceTicketPop" popover class="modal property-modal" aria-labelledby="maintPopTitle">
+    <form class="modal-form property-form" id="maintenanceTicketForm" action="#">
+        <div class="modal-head property-modal-head">
+            <div>
+                <h3 id="maintPopTitle">
+                    <i class="ph ph-wrench"></i>
+                    Log Maintenance Ticket
+                </h3>
+                <p>Assign an artisan quote and track repair status</p>
+            </div>
+            <button type="button" class="modal-x" popovertarget="maintenanceTicketPop" popovertargetaction="hide" aria-label="Close popup">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <label for="maintTitle" class="full-width">
+            Issue Description <span>*</span>
+            <input type="text" id="maintTitle" placeholder="e.g. Borehole Submersible Pump Replacement" required>
+        </label>
+
+        <div class="property-form-grid">
+            <label for="maintProperty">
+                Property / Estate
+                <select id="maintProperty">
+                    <option value="">Select property</option>
+                </select>
+            </label>
+
+            <label for="maintPriority">
+                Status / Priority
+                <select id="maintPriority">
+                    <option value="Urgent">Urgent (Open)</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Scheduled">Scheduled</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="property-form-grid">
+            <label for="maintReporter">
+                Tenant / Reporter
+                <input type="text" id="maintReporter" placeholder="e.g. Funmilayo Adeyinka">
+            </label>
+
+            <label for="maintArtisan">
+                Assigned Artisan
+                <input type="text" id="maintArtisan" placeholder="e.g. Segun Adewale (Plumber)">
+            </label>
+        </div>
+
+        <label for="maintCost" class="full-width">
+            Artisan Quote (₦)
+            <input type="number" id="maintCost" min="0" step="500" placeholder="e.g. 85000">
+        </label>
+
+        <div class="property-popup-actions">
+            <button type="button" class="property-cancel" popovertarget="maintenanceTicketPop" popovertargetaction="hide">Cancel</button>
+            <button type="submit" class="property-save">Save Ticket</button>
+        </div>
+    </form>
+</div>
 
 </body>
 </html>

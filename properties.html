@@ -16,7 +16,10 @@
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 
     <link rel="stylesheet" href="css/output.css">
-    <script src="script.js" defer></script>
+    <script src="js/api.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/properties.js" defer></script>
 </head>
 
 <body>
@@ -39,12 +42,12 @@
         <span class="sync-dot"></span>
         <div>
             <strong>Unified Sync Active</strong>
-            <span>Lagos &amp; Abuja Portfolios</span>
+            <span>Lagos &amp; Aubja Portfolios</span>
         </div>
     </div>
 
     <nav class="side-nav">
-        <a href="index.html" class="nav-item">
+        <a href="dashboard.html" class="nav-item">
             <i class="ph ph-squares-four"></i>
             <span class="nav-label">Dashboard</span>
         </a>
@@ -76,7 +79,7 @@
         <a href="maintenance.html" class="nav-item">
             <i class="ph ph-wrench"></i>
             <span class="nav-label">Maintenance</span>
-            <span class="chip chip-amber">4 Open</span>
+            <span class="chip chip-amber">2 Open</span>
         </a>
 
         <a href="notice.letters.html" class="nav-item">
@@ -128,16 +131,15 @@
                 <span class="estate-meta">(6 Estates • 42 Units)</span>
                 <i class="ph ph-caret-down"></i>
             </summary>
-
-            <ul class="estate-menu">
-                <li>All properties</li>
-                <li>Admiralty Towers</li>
-                <li>Maitama Luxury Courts</li>
-                <li>Victoria Crest</li>
-                <li>Wuse II Terraces</li>
-                <li>Lekki Palm Court</li>
-                <li>Ikeja GRA Executive Villas</li>
-            </ul>
+                <ul class="estate-menu">
+                    <li data-estate="all">All properties</li>
+                    <li data-estate="admiralty-towers">Admiralty Towers</li>
+                    <li data-estate="maitama-luxury-courts">Maitama Luxury Courts</li>
+                    <li data-estate="victoria-crest">Victoria Crest</li>
+                    <li data-estate="wuse-ii-terraces">Wuse II Terraces</li>
+                    <li data-estate="lekki-palm-court">Lekki Palm Court</li>
+                    <li data-estate="ikeja-gra-executive-villas">Ikeja GRA Executive Villas</li>
+                </ul>
         </details>
 
         <label class="search">
@@ -149,23 +151,43 @@
                 autocomplete="off">
         </label>
 
-        <details class="bell">
+                 
+<!-- ===================== NOTIFICATION SYSTEM ===================== -->
+
+        <details class="bell" id="notificationBell">
+
             <summary class="icon-btn" aria-label="Notifications">
                 <i class="ph ph-bell"></i>
-                <span class="bell-badge">2</span>
+                <span class="bell-badge" id="notificationCount">0</span>
             </summary>
 
             <div class="bell-panel">
-                <p>
-                    <i class="ph ph-clock"></i>
-                    Chinedu Okafor's rent is due in 3 days.
-                </p>
 
-                <p>
-                    <i class="ph ph-warning"></i>
-                    Borehole pump failure reported at Admiralty Towers.
-                </p>
+                <div class="notification-header">
+                    <div>
+                        <h3>Notifications</h3>
+                        <p id="notificationSummary">You have no new notifications</p>
+                    </div>
+
+                    <button type="button" id="markAllRead">
+                        Mark all as read
+                    </button>
+                </div>
+
+                <div class="notification-list" id="notificationList">
+
+                    <!-- JavaScript will display notifications here -->
+
+                </div>
+
+                <div class="notification-footer">
+                    <button type="button" id="clearNotifications">
+                        Clear all notifications
+                    </button>
+                </div>
+
             </div>
+
         </details>
 
         <!-- TOPBAR POPUP BUTTONS -->
@@ -311,7 +333,7 @@
 
                 <div class="mx-auto mt-auto flex h-9 w-fit max-w-full items-center justify-center gap-1 whitespace-nowrap rounded-md bg-green-100 px-2.5 text-center text-sm leading-tight text-emerald-950">
                     <strong class="font-bold">100% Fully Leased •</strong>
-                    <span class="font-semibold">All Rents Current</span>
+                    <span class="font-semibold">No Vacant Units</span>                
                 </div>
 
             </article>
@@ -398,7 +420,7 @@
 
                 <div class="mx-auto mt-auto flex h-9 w-fit max-w-full items-center justify-center gap-1 whitespace-nowrap rounded-md bg-green-100 px-2.5 text-center text-sm leading-tight text-emerald-950">
                     <strong class="font-bold">100% Fully Leased •</strong>
-                    <span class="font-semibold">All Rents Current</span>
+                    <span class="font-semibold">No Vacant Units</span>                
                 </div>
 
             </article>
@@ -435,7 +457,7 @@
 
                 <div class="mx-auto mt-auto flex h-9 w-fit max-w-full items-center justify-center gap-1 whitespace-nowrap rounded-md bg-green-100 px-2.5 text-center text-sm leading-tight text-emerald-950">
                     <strong class="font-bold">100% Fully Leased •</strong>
-                    <span class="font-semibold">All Rents Current</span>
+                     <span class="font-semibold">No Vacant Units</span>                
                 </div>
 
             </article>
@@ -444,7 +466,7 @@
             <!-- 6. IKEJA GRA EXECUTIVE VILLAS -->
             <article
                 class="grid h-60 min-w-0 grid-rows-4 content-between overflow-hidden rounded-xl border border-emerald-100 bg-white p-5 shadow-sm transition hover:border-emerald-200 hover:shadow-md"
-                data-property="ikeja-gra-villas">
+                data-property="ikeja-gra-executive-villas">
 
                 <div class="flex w-full min-w-0 items-start justify-between gap-2.5">
                     <div class="min-w-0 flex-1">
@@ -696,8 +718,7 @@
 
     <select id="caretakerProperty" name="property" required>
         <option value="">Select property</option>
-        <option value="admiralty-towers">Admiralty Towers · Flat B</option>
-        <option value="maitama-luxury-courts">Maitama Luxury Courts</option>
+        <option value="admiralty-towers">Admiralty Towers</option>        <option value="maitama-luxury-courts">Maitama Luxury Courts</option>
         <option value="victoria-crest">Victoria Crest</option>
         <option value="wuse-ii-terraces">Wuse II Terraces</option>
         <option value="lekki-palm-court">Lekki Palm Court</option>
@@ -962,7 +983,7 @@
             </label>
 
             <label for="rentPerUnit">
-                Rent per Unit (₦) <span>*</span>
+                Annual Rent per Unit (₦) <span>*</span>
 
                 <input
                     type="number"
@@ -1033,7 +1054,7 @@
     class="tenant-onboard-pop"
     aria-labelledby="tenantOnboardTitle">
 
-    <form class="tenant-onboard-form" action="#">
+    <form class="tenant-onboard-form" id="tenantOnboardForm" action="#">
 
         <!-- POPUP HEADER -->
         <div class="tenant-onboard-header">
@@ -1077,6 +1098,8 @@
                 <option value="Zainab Musa">
                 <option value="Emeka Nwachukwu">
                 <option value="Chinedu Okafor">
+                <option value="Funmilayo Adeyinka">
+                <option value="Amina Abdullahi">  
             </datalist>
         </div>
 
@@ -1098,10 +1121,23 @@
             <div class="tenant-form-group">
                 <label for="tenantUnit">Select Vacant Unit</label>
 
-                <select id="tenantUnit" name="tenantUnit" required>
+               <select id="tenantUnit" name="tenantUnit" required>
                     <option value="">Select a vacant unit</option>
-                    <option value="Admiralty Towers - Flat B">
-                        Admiralty Towers · Flat B
+
+                    <option value="Admiralty Towers - Flat B4">
+                        Admiralty Towers · Flat B4
+                    </option>
+
+                    <option value="Victoria Crest - Suite 12">
+                        Victoria Crest · Suite 12
+                    </option>
+
+                    <option value="Ikeja GRA Executive Villas - Unit 3A">
+                        Ikeja GRA Executive Villas · Unit 3A
+                    </option>
+
+                    <option value="Ikeja GRA Executive Villas - Unit 4B">
+                        Ikeja GRA Executive Villas · Unit 4B
                     </option>
                 </select>
             </div>
@@ -1153,7 +1189,7 @@
                 Cancel
             </button>
 
-            <button type="button" class="tenant-submit-btn">
+            <button type="submit" class="tenant-submit-btn">
                 Onboard
             </button>
         </div>

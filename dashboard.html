@@ -12,11 +12,16 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
 
-    <link rel="stylesheet" href="dashboard.css">
-    <script src="dashboard.js" defer></script>
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <script src="js/data.js" defer></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/payment.js" defer></script>
 </head>
 <body>
 <div class="app">
+    <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="Toggle menu">
 
     <!-- ===================== SIDEBAR ===================== -->
 <aside class="sidebar" id="sidebar" aria-label="Main navigation">
@@ -32,7 +37,7 @@
         <span class="sync-dot"></span>
         <div>
             <strong>Unified Sync Active</strong>
-            <span>Lagos &amp; Abuja Portfolios</span>
+            <span>Lagos &amp; Aubja Portfolios</span>
         </div>
     </div>
 
@@ -69,7 +74,7 @@
         <a href="maintenance.html" class="nav-item">
             <i class="ph ph-wrench"></i>
             <span class="nav-label">Maintenance</span>
-            <span class="chip chip-amber">4 Open</span>
+            <span class="chip chip-amber">2 Open</span>
         </a>
 
         <a href="notice.letters.html" class="nav-item">
@@ -118,31 +123,77 @@
                     <i class="ph ph-caret-down"></i>
                 </summary>
                 <ul class="estate-menu">
-                    <li>All properties</li>
-                    <li>Admiralty Towers</li>
-                    <li>Maitama Heights</li>
-                    <li>Lekki Gardens Ph. 2</li>
-                    <li>Ikeja GRA Court</li>
-                    <li>Garki Grove, Abuja</li>
-                    <li>Victoria Crest</li>
+                    <li data-estate="all">All properties</li>
+                    <li data-estate="admiralty-towers">Admiralty Towers</li>
+                    <li data-estate="maitama-luxury-courts">Maitama Luxury Courts</li>
+                    <li data-estate="victoria-crest">Victoria Crest</li>
+                    <li data-estate="wuse-ii-terraces">Wuse II Terraces</li>
+                    <li data-estate="lekki-palm-court">Lekki Palm Court</li>
+                    <li data-estate="ikeja-gra-executive-villas">Ikeja GRA Executive Villas</li>
                 </ul>
             </details>
-
-            <label class="search">
+            
+        <div class="global-search">
+            <label class="search" for="propertySearch">
                 <i class="ph ph-magnifying-glass"></i>
-                <input type="search" placeholder="Search tenant, unit, receipt....." autocomplete="off">
+                <input
+                    type="search"
+                    id="propertySearch"
+                    placeholder="Search tenant, unit, estate, payment, receipt..."
+                    autocomplete="off"
+                    aria-label="Search RentCheck records"
+                    aria-controls="globalSearchResults"
+                    aria-expanded="false">
             </label>
 
-            <details class="bell">
-                <summary class="icon-btn" aria-label="Notifications">
-                    <i class="ph ph-bell"></i>
-                    <span class="bell-badge">2</span>
-                </summary>
-                <div class="bell-panel">
-                    <p><i class="ph ph-clock"></i> Chinedu Okafor's rent is due in 3 days.</p>
-                    <p><i class="ph ph-warning"></i> Borehole pump failure reported at Admiralty Towers.</p>
+            <div
+                class="search-results"
+                id="globalSearchResults"
+                role="listbox"
+                aria-label="Search results"
+                hidden>
+            </div>
+        </div>
+
+           
+<!-- ===================== NOTIFICATION SYSTEM ===================== -->
+
+        <details class="bell" id="notificationBell">
+
+            <summary class="icon-btn" aria-label="Notifications">
+                <i class="ph ph-bell"></i>
+                <span class="bell-badge" id="notificationCount">0</span>
+            </summary>
+
+            <div class="bell-panel">
+
+                <div class="notification-header">
+                    <div>
+                        <h3>Notifications</h3>
+                        <p id="notificationSummary">You have no new notifications</p>
+                    </div>
+
+                    <button type="button" id="markAllRead">
+                        Mark all as read
+                    </button>
                 </div>
-            </details>
+
+                <div class="notification-list" id="notificationList">
+
+                    <!-- JavaScript will display notifications here -->
+
+                </div>
+
+                <div class="notification-footer">
+                    <button type="button" id="clearNotifications">
+                        Clear all notifications
+                    </button>
+                </div>
+
+            </div>
+
+        </details>
+
 
             <!-- These three buttons open the pop-up forms at the bottom of this file -->
             <button class="btn btn-primary" type="button" popovertarget="paymentPop"><i class="ph ph-plus-circle"></i> Record Payment</button>
@@ -194,7 +245,7 @@
 
     <!-- OCCUPIED UNITS -->
     <article class="kpi">
-        <a href="properties.html#occupied-units" class="kpi-click-area"
+        <a href="properties.html?filter=occupied#properties" class="kpi-click-area"
            aria-label="View occupied units"></a>
 
         <div class="kpi-top">
@@ -214,7 +265,7 @@
 
     <!-- VACANT UNITS -->
     <article class="kpi">
-        <a href="properties.html#vacant-units" class="kpi-click-area"
+        <a href="properties.html?filter=vacant#properties" class="kpi-click-area"
            aria-label="View vacant units"></a>
 
         <div class="kpi-top">
@@ -256,7 +307,7 @@
         </div>
 
         <div class="kpi-mid">
-            <strong class="kpi-num dark">7 Open</strong>
+            <strong class="kpi-num dark">2 Open</strong>
             <span class="pill pill-red">2 Urgent</span>
         </div>
 
@@ -357,6 +408,7 @@
                 </div>
             </article>
 
+
             <!-- Upcoming rent due -->
             <article class="card">
                 <header class="card-head">
@@ -401,7 +453,7 @@
                 </ul>
                 <footer class="card-foot">
                     <span>Auto-reminders active via WhatsApp &amp; Email</span>
-                    <a href="#">Configure Alerts <i class="ph ph-arrow-right"></i></a>
+                    <a href="settings.html?tab=reminders">Configure Alerts <i class="ph ph-arrow-right"></i></a>
                 </footer>
             </article>
 
@@ -410,7 +462,7 @@
                 <header class="card-head">
                     <div>
                         <h2><i class="ph ph-currency-circle-dollar"></i> Recent Payment Transactions</h2>
-                        <p class="card-sub">Real-time bank transfers, Paystack &amp; direct debits</p>
+                        <p class="card-sub">Saved payment records from the shared RentCheck data</p>
                     </div>
                 </header>
                 <div class="table-wrap">
@@ -419,53 +471,12 @@
                             <tr><th>TENANT &amp; UNIT</th><th>DATE &amp; CHANNEL</th><th>AMOUNT (₦)</th><th>STATUS</th><th>ACTION</th></tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><div class="tenant"><span class="avatar green">TB</span><div class="who"><strong>Tunde Bakare</strong><span>Lekki Gardens Ph. 2 • Unit B4</span></div></div></td>
-                                <td><span class="date">18 Nov 2026</span><span class="tag bank">Bank Transfer</span></td>
-                                <td class="amount">₦2,400,000</td>
-                                <td><span class="status paid">PAID</span></td>
-                                <td><button type="button" class="act" aria-label="View receipt"><i class="ph ph-eye"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td><div class="tenant"><span class="avatar green">ZM</span><div class="who"><strong>Zainab Musa</strong><span>Maitama Heights • Suite 2A</span></div></div></td>
-                                <td><span class="date">17 Nov 2026</span><span class="tag paystack">Paystack</span></td>
-                                <td class="amount">₦4,200,000</td>
-                                <td><span class="status paid">PAID</span></td>
-                                <td><button type="button" class="act" aria-label="View receipt"><i class="ph ph-eye"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td><div class="tenant"><span class="avatar gold">EN</span><div class="who"><strong>Emeka Nwachukwu</strong><span>Lekki Gardens Ph. 2 • Unit B4</span></div></div></td>
-                                <td><span class="date">Due 20 Nov 2026</span><span class="tag waiting">Awaiting Clearing</span></td>
-                                <td class="amount">₦1,150,000</td>
-                                <td><span class="status pending">PENDING</span></td>
-                                <td><button type="button" class="act" aria-label="Send reminder"><i class="ph ph-bell-ringing"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td><div class="tenant"><span class="avatar red">FA</span><div class="who"><strong>Funmilayo Adeyinka</strong><span>Ikeja GRA Court • Flat 3B</span></div></div></td>
-                                <td><span class="date late">12 Days Late</span><span class="tag alert">Reminder Dispatched</span></td>
-                                <td class="amount">₦2,100,000</td>
-                                <td><span class="status overdue">OVERDUE</span></td>
-                                <td><button type="button" class="act warn" aria-label="Escalate"><i class="ph ph-warning"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td><div class="tenant"><span class="avatar green">ID</span><div class="who"><strong>Ibrahim Danjuma</strong><span>Garki Grove, Abuja • Duplex 5</span></div></div></td>
-                                <td><span class="date">14 Nov 2026</span><span class="tag bank">Bank Transfer</span></td>
-                                <td class="amount">₦3,100,000</td>
-                                <td><span class="status paid">PAID</span></td>
-                                <td><button type="button" class="act" aria-label="View receipt"><i class="ph ph-eye"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td><div class="tenant"><span class="avatar green">cu</span><div class="who"><strong>Chioma Umeh</strong><span>Admiralty Towers • Flat 2A</span></div></div></td>
-                                <td><span class="date late">19 Days Late</span><span class="tag alert">Escalated</span></td>
-                                <td class="amount">₦2,600,000</td>
-                                <td><span class="status overdue">OVERDUE</span></td>
-                                <td><button type="button" class="act warn" aria-label="Escalate"><i class="ph ph-warning"></i></button></td>
-                            </tr>
+                            <tr><td colspan="5" class="empty-row">Loading saved payment records…</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <footer class="card-foot">
-                    <span>Showing 6 of 38 overall tenant records</span>
+                    <span>Loading saved payment records…</span>
                     <button type="button" class="link-btn"><i class="ph ph-export"></i> Export Ledger CSV</button>
                 </footer>
             </article>
@@ -550,36 +561,36 @@
  <!-- log New Ticket POP-UP FORMS -->
    
 <div id="ticketPop" popover class="modal" aria-labelledby="tkTitle">
-    <form class="modal-form" action="#">
+    <form class="modal-form" id="ticketForm" action="#">
         <div class="modal-head">
             <h3 id="tkTitle">Log New Ticket</h3>
             <button type="button" class="modal-x" popovertarget="ticketPop" popovertargetaction="hide" aria-label="Close"><i class="ph ph-x"></i></button>
         </div>
         <label>Issue
-            <input type="text" placeholder="e.g. Gate motor not working" required>
+            <input type="text" name="issue" placeholder="e.g. Gate motor not working" required>
         </label>
         <label>Estate
-            <select required>
-                <option>Admiralty Towers</option>
-                <option>Maitama Heights</option>
-                <option>Lekki Gardens Ph. 2</option>
-                <option>Ikeja GRA Court</option>
-                <option>Garki Grove, Abuja</option>
-                <option>Victoria Crest</option>
+            <select name="estate" required>
+                <option value="Admiralty Towers">Admiralty Towers</option>
+                <option value="Maitama Heights">Maitama Heights</option>
+                <option value="Lekki Gardens Ph. 2">Lekki Gardens Ph. 2</option>
+                <option value="Ikeja GRA Court">Ikeja GRA Court</option>
+                <option value="Garki Grove, Abuja">Garki Grove, Abuja</option>
+                <option value="Victoria Crest">Victoria Crest</option>
             </select>
         </label>
         <label>Unit
-            <input type="text" placeholder="e.g. Block B" required>
+            <input type="text" name="unit" placeholder="e.g. Block B" required>
         </label>
         <label>Priority
-            <select>
-                <option>Urgent</option>
-                <option>In Progress</option>
-                <option>Scheduled</option>
+            <select name="priority">
+                <option value="Urgent">Urgent</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Scheduled">Scheduled</option>
             </select>
         </label>
         <div class="modal-actions">
-            <button type="button" class="btn btn-primary" popovertarget="ticketPop" popovertargetaction="hide">Log ticket</button>
+            <button type="submit" class="btn btn-primary">Log ticket</button>
             <button type="button" class="btn btn-outline" popovertarget="ticketPop" popovertargetaction="hide">Cancel</button>
         </div>
     </form>
@@ -590,8 +601,7 @@
        !  SECTION FOR ALL THE POPS. WE ARE NOT USING TAILWIND FOR THIS BECAUSE THE POPUPS WILL BE IN ALL THE WEBPAGES   !
        ==================================================================================================================  -->
 
-                <!-- RECORD PAYMENT POPUP -->
-
+<!-- RECORD PAYMENT POPUP -->
 <div id="paymentPop" popover class="modal payment-modal" aria-labelledby="paymentTitle">
 
     <form class="modal-form payment-form" id="paymentForm" action="#">
@@ -617,12 +627,29 @@
             Select Tenant
             <select name="tenant" required>
                 <option value="">Select a tenant</option>
-                <option value="tunde">Tunde Bakare (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="zainab">Zainab Musa (Maitama Heights • Suite 2A)</option>
-                <option value="emeka">Emeka Nwachukwu (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="funmilayo">Funmilayo Adeyinka (Ikeja GRA Court • Flat 3B)</option>
-                <option value="ibrahim">Ibrahim Danjuma (Garki Grove, Abuja • Duplex 5)</option>
-                <option value="chioma">Chioma Umeh (Admiralty Towers • Flat 2A)</option>
+                <option value="tenant-tunde-bakare">
+                    Tunde Bakare (Victoria Crest • Flat 3A)
+                </option>
+
+                <option value="tenant-zainab-musa">
+                    Zainab Musa (Wuse II Terraces • Unit 5)
+                </option>
+
+                <option value="tenant-emeka-nwachukwu">
+                    Emeka Nwachukwu (Lekki Palm Court • Flat B1)
+                </option>
+
+                <option value="tenant-chinedu-okafor">
+                    Chinedu Okafor (Admiralty Towers • Flat A2)
+                </option>
+
+                <option value="tenant-funmilayo-adeyinka">
+                    Funmilayo Adeyinka (Ikeja GRA Executive Villas • Flat 3B)
+                </option>
+
+                <option value="tenant-amina-abdullahi">
+                    Amina Abdullahi (Maitama Luxury Courts • Duplex 4)
+                </option>
             </select>
         </label>
 
@@ -938,6 +965,185 @@
 
 </div>
 
+<!-- ==========================================================================
+     ADD NEW PROPERTY POPUP
+============================================================================ -->
+
+
+<div
+    id="addPropertyPop"
+    popover
+    class="modal property-modal"
+    aria-labelledby="addPropertyTitle">
+
+    <form
+        class="modal-form property-form"
+        id="addPropertyForm"
+        action="#">
+
+        <!-- POPUP HEADER -->
+        <div class="modal-head property-modal-head">
+
+            <div>
+                <h3 id="addPropertyTitle">
+                    <i class="ph ph-plus-circle"></i>
+                    Add New Property
+                </h3>
+
+                <p>Create a residential building in your portfolio</p>
+            </div>
+
+            <button
+                type="button"
+                class="modal-x"
+                popovertarget="addPropertyPop"
+                popovertargetaction="hide"
+                aria-label="Close popup">
+
+                <i class="ph ph-x"></i>
+
+            </button>
+
+        </div>
+
+        <!-- PROPERTY NAME -->
+        <label for="propertyName" class="full-width">
+            Property / Estate Name <span>*</span>
+
+            <input
+                type="text"
+                id="propertyName"
+                name="propertyName"
+                placeholder="e.g. Banana Island Waterfront Suit"
+                required>
+        </label>
+
+        <!-- LOCATION AND PROPERTY TYPE -->
+        <div class="property-form-grid">
+
+            <label for="propertyLocation">
+                Location / District <span>*</span>
+
+                <input
+                    type="text"
+                    id="propertyLocation"
+                    name="location"
+                    placeholder="e.g. Ikoyi, Lagos"
+                    required>
+            </label>
+
+            <label for="propertyType">
+                Property Type <span>*</span>
+
+                <select
+                    id="propertyType"
+                    name="propertyType"
+                    required>
+
+                    <option value="Block Of Flats">Block Of Flats</option>
+                    <option value="Luxury Terraces">Luxury Terraces</option>
+                    <option value="Detached Duplexes">Detached Duplexes</option>
+                    <option value="Estate Villas">Estate Villas</option>
+
+                </select>
+            </label>
+
+        </div>
+
+        <!-- UNIT DETAILS AND RENT -->
+        <div class="property-form-grid property-units-grid">
+
+            <label for="totalUnits">
+                Total Units <span>*</span>
+
+                <input
+                    type="number"
+                    id="totalUnits"
+                    name="totalUnits"
+                    min="1"
+                    step="1"
+                    placeholder="e.g. 6"
+                    required>
+            </label>
+
+            <label for="occupiedUnits">
+                Occupied Units <span>*</span>
+
+                <input
+                    type="number"
+                    id="occupiedUnits"
+                    name="occupiedUnits"
+                    min="0"
+                    step="1"
+                    placeholder="e.g. 5"
+                    required>
+            </label>
+
+            <label for="rentPerUnit">
+                Rent per Unit (₦) <span>*</span>
+
+                <input
+                    type="number"
+                    id="rentPerUnit"
+                    name="rentPerUnit"
+                    min="0"
+                    step="1000"
+                    placeholder="e.g. 3000000"
+                    required>
+            </label>
+
+        </div>
+
+        <!-- ASSIGN CARETAKER -->
+        <label for="siteCaretaker" class="full-width">
+            Assign Site Caretaker (Optional)
+
+            <select
+                id="siteCaretaker"
+                name="caretaker">
+
+                <option value="">None</option>
+
+                <option value="tunde-bakare">
+                    Tunde Bakare (ACTIVE)
+                </option>
+
+                <option value="halima-danjuma">
+                    Halima Danjuma (PENDING)
+                </option>
+
+            </select>
+        </label>
+
+        <!-- FORM ACTIONS -->
+        <div class="property-popup-actions">
+
+            <button
+                type="button"
+                class="property-cancel"
+                popovertarget="addPropertyPop"
+                popovertargetaction="hide">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="submit"
+                class="property-save"
+                id="savePropertyBtn">
+
+                Save &amp; Create Property
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
 <!-- ADD TENANT POPUP -->
 <div
     id="tenantPop"
@@ -945,7 +1151,7 @@
     class="tenant-onboard-pop"
     aria-labelledby="tenantOnboardTitle">
 
-    <form class="tenant-onboard-form" action="#">
+   <form class="tenant-onboard-form" id="tenantOnboardForm" action="#">
 
         <!-- POPUP HEADER -->
         <div class="tenant-onboard-header">
@@ -990,6 +1196,42 @@
                 <option value="Emeka Nwachukwu">
                 <option value="Chinedu Okafor">
             </datalist>
+        </div>
+
+        <!-- Tenancy Start Date -->
+        <div class="tenant-form-group">
+            <label for="tenancyStartDate">Tenancy Start Date</label>
+            <input
+                type="date"
+                id="tenancyStartDate"
+                name="tenancyStartDate"
+                required
+            >
+        </div>
+
+        <!-- Tenancy End Date -->
+        <div class="tenant-form-group">
+            <label for="tenancyEndDate">Tenancy End Date</label>
+            <input
+                type="date"
+                id="tenancyEndDate"
+                name="tenancyEndDate"
+                required
+            >
+        </div>
+
+        <!-- Annual Service Charge -->
+        <div class="tenant-form-group">
+            <label for="tenantServiceCharge">Annual Service Charge (₦)</label>
+            <input
+                type="number"
+                id="tenantServiceCharge"
+                name="serviceCharge"
+                min="0"
+                step="0.01"
+                placeholder="Enter service charge"
+                value="0"
+            >
         </div>
 
         <!-- RENT AND UNIT -->
@@ -1065,7 +1307,7 @@
                 Cancel
             </button>
 
-            <button type="button" class="tenant-submit-btn">
+            <button type="submit" class="tenant-submit-btn">
                 Onboard
             </button>
         </div>

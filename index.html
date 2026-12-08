@@ -8,11 +8,22 @@
 
     <title>Rent Check</title>
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/styles.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <!-- Phosphor Regular Icons -->
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
+>
+
+<!-- Phosphor Filled Icons -->
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"
+>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,200..900&display=swap" rel="stylesheet">
 </head>
 
@@ -20,30 +31,34 @@
 
     <div class="container">
 
+        <!-- LEFT SIDE: BRANDING AND PRODUCT INTRODUCTION -->
         <div class="landing-pg-container">
 
-            <img src="assets/rent logo.png" alt="Logo" class="logo">
+            <img src="assets/image.svg" alt="Logo" class="logo">
 
             <div class="text-container">
                 <p>Built specifically for Nigerian Landlords &amp; Estates</p>
             </div>
 
-            <h1>Stop tracking multi-million Naira rent on paper &amp; WhatsApp.</h1>
+            <h1>
+                Stop tracking multi-million
+                Naira rent on paper &amp; WhatsApp.
+            </h1>
 
             <p>
-                Eliminate blind spots across your residential portfolio. RentCheck unifies property
-                records, automates tenant receipts, dispatches artisan tickets, and recovers arrears
-                across Lagos and Abuja estates.
+                Eliminate blind spots across your residential portfolio.
+                RentCheck unifies property records, automates tenant receipts,
+                dispatches artisan tickets, and recovers arrears across Lagos
+                and Abuja estates.
             </p>
 
-            <br><br>
-
+            <!-- PRODUCT COMPARISON CARDS -->
             <div class="cards">
 
                 <div class="card-1">
 
                     <div class="card-header">
-                        <img src="assets/bad.png" alt="bad">
+                        <i class="ph ph-x-circle card-icon bad-icon" aria-hidden="true"></i>
                         <h2>Scattered Legacy Recordkeeping</h2>
                     </div>
 
@@ -58,7 +73,7 @@
                 <div class="card-2">
 
                     <div class="card-header">
-                        <img src="assets/good.png" alt="good">
+                        <i class="ph-fill ph-check-circle card-icon good-icon" aria-hidden="true"></i>
                         <h2>Scattered Legacy Recordkeeping</h2>
                     </div>
 
@@ -72,28 +87,40 @@
 
             </div>
 
-            <br><br><br><br><br><br>
-
             <div class="border-line"></div>
 
         </div>
 
+        <!-- RIGHT SIDE: LOGIN PANEL -->
         <div class="login-container">
 
+            <!-- SIGN IN / CREATE ACCOUNT TABS -->
             <div class="toggle-tabs">
-                <button class="sign-in-btn">Sign In</button>
-                <a href="signup.html" class="new-acc-btn">Create New Account</a>
+
+                <button class="sign-in-btn">
+                    Sign In
+                </button>
+
+                <a href="signup.html" class="new-acc-btn">
+                    Create New Account
+                </a>
+
             </div>
 
+            <!-- LANDLORD LOGIN FORM -->
             <form class="login-form" id="loginForm" novalidate>
 
                 <h2>Landlord Portal</h2>
 
-                <p>Access your properties, tenant ledgers &amp; maintenance dispatch.</p>
+                <p>
+                    Access your properties, tenant ledgers &amp; maintenance dispatch.
+                </p>
 
+                <!-- EMAIL FIELD -->
                 <h4>Landlord Email Address</h4>
 
                 <div class="email-input">
+
                     <input
                         type="email"
                         id="email"
@@ -104,8 +131,10 @@
                     >
 
                     <small class="error-msg" id="emailError"></small>
+
                 </div>
 
+                <!-- PASSWORD FIELD -->
                 <h4>Password</h4>
 
                 <div class="password-input">
@@ -132,15 +161,19 @@
 
                 </div>
 
+                <!-- REMEMBER ME AND FORGOT PASSWORD -->
                 <div class="remember-forgot">
 
                     <label for="remember-me">
+
                         <input
                             type="checkbox"
                             id="remember-me"
                             name="remember-me"
                         >
+
                         Remember this browser
+
                     </label>
 
                     <a href="forgot-password.html" class="link" id="forgotLink">
@@ -149,9 +182,13 @@
 
                 </div>
 
+                <!-- SIGN IN BUTTON -->
                 <button class="btn" id="submitBtn" type="submit">
+
                     Sign in
+
                     <img src="assets/arrow.png" alt="">
+
                 </button>
 
             </form>
@@ -160,7 +197,9 @@
 
     </div>
 
-    <script src="script.js"></script>
+    <!-- EXISTING JAVASCRIPT REFERENCES -->
+    <script src="js/api.js"></script>
+    <script src="js/script.js"></script>
 
 </body>
 </html>

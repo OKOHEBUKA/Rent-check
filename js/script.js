@@ -136,7 +136,7 @@ if (loginForm) {
 
 
         // LOGIN FORM SUBMISSION
-        loginForm.addEventListener("submit", function (event) {
+        loginForm.addEventListener("submit", async function (event) {
 
             event.preventDefault();
 
@@ -153,34 +153,45 @@ if (loginForm) {
                 return;
             }
 
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
 
-            // SAVE OR REMOVE EMAIL
             try {
+                if (rememberMe.checked) localStorage.setItem("rentcheckEmail", email);
+                else localStorage.removeItem("rentcheckEmail");
+            } catch (error) {
+                // Ignore storage restrictions
+            }
 
-                if (rememberMe.checked) {
-                    localStorage.setItem("rentcheckEmail", emailInput.value.trim());
-                } else {
-                    localStorage.removeItem("rentcheckEmail");
-                }
-
-            } catch (error) {}
-
-
-            // LOADING STATE
+            const originalBtnHtml = submitBtn.innerHTML;
             submitBtn.disabled = true;
-            submitBtn.textContent = "Please wait...";
+            submitBtn.textContent = "Signing in...";
 
+            try {
+                const res = await window.RentCheckAPI.request("/auth/login", {
+                    method: "POST",
+                    body: JSON.stringify({ identifier: email, password }),
+                });
 
-            // TEMPORARY FRONTEND SIMULATION
-            setTimeout(function () {
+                window.RentCheckAPI.setAuthSession(
+                    {
+                        token: res.data?.token,
+                        user: res.data?.user,
+                        routing: res.data?.routing,
+                    },
+                    rememberMe.checked
+                );
 
                 submitBtn.textContent = "Signed in successfully!";
-
                 setTimeout(function () {
                     window.location.href = "dashboard.html";
-                }, 1000);
-
-            }, 1200);
+                }, 400);
+            } catch (error) {
+                showError(passwordBox, passwordError, error.message || "Invalid email or password.");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+                passwordInput.focus();
+            }
 
         });
 

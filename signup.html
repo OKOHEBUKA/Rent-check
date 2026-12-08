@@ -6,44 +6,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Rent Check</title>
+    <title>RentCheck | Create Account</title>
 
-    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet" href="css/signup.css">
 
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000;1,9..40,100..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,200..900&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css"
+    >
 </head>
 
 <body>
 
     <div class="container">
 
+        <!-- LEFT SECTION -->
         <div class="landing-pg-container">
 
-            <img src="assets/rent logo.png" alt="Logo" class="logo">
+            <img src="assets/image.svg" alt="RentCheck Logo" class="logo">
 
             <div class="text-container">
                 <p>Built specifically for Nigerian Landlords &amp; Estates</p>
             </div>
 
-            <h1>Stop tracking multi-million Naira rent on paper &amp; WhatsApp.</h1>
+            <h1>
+                Stop tracking multi-million Naira rent on paper &amp; WhatsApp.
+            </h1>
 
             <p>
-                Eliminate blind spots across your residential portfolio. RentCheck unifies property
-                records, automates tenant receipts, dispatches artisan tickets, and recovers arrears
-                across Lagos and Abuja estates.
+                Eliminate blind spots across your residential portfolio.
+                RentCheck unifies property records, automates tenant receipts,
+                dispatches artisan tickets, and recovers arrears across Lagos
+                and Abuja estates.
             </p>
 
-            <br><br>
-
+            <!-- INFORMATION CARDS -->
             <div class="cards">
 
                 <div class="card-1">
 
                     <div class="card-header">
-                        <img src="assets/bad.png" alt="bad">
+                        <i class="ph ph-x-circle card-icon bad-icon" aria-hidden="true"></i>
                         <h2>Scattered Legacy Recordkeeping</h2>
                     </div>
 
@@ -58,8 +73,8 @@
                 <div class="card-2">
 
                     <div class="card-header">
-                        <img src="assets/good.png" alt="good">
-                        <h2>Scattered Legacy Recordkeeping</h2>
+                        <i class="ph-fill ph-check-circle card-icon good-icon" aria-hidden="true"></i>
+                        <h2>Unified Portfolio Operations</h2>
                     </div>
 
                     <ul>
@@ -72,17 +87,20 @@
 
             </div>
 
-            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-
             <div class="border-line"></div>
 
         </div>
 
+
+        <!-- RIGHT SECTION -->
         <div class="login-container">
 
+            <!-- SIGN IN / SIGN UP TABS -->
             <div class="toggle-tabs">
 
-                <a href="index.html" class="sign-in-btn">Sign In</a>
+                <a href="index.html" class="sign-in-btn">
+                    Sign In
+                </a>
 
                 <button class="new-acc-btn" type="button">
                     Create New Account
@@ -90,12 +108,16 @@
 
             </div>
 
+
+            <!-- SIGNUP FORM -->
             <form class="login-form" id="signupForm" novalidate>
 
                 <h2>Landlord Portal</h2>
 
                 <p>Sign in or register your portfolio account</p>
 
+
+                <!-- FULL NAME -->
                 <h4>Full Legal Name</h4>
 
                 <div class="email-input">
@@ -113,6 +135,8 @@
 
                 </div>
 
+
+                <!-- ESTATE TITLE -->
                 <h4>Estate Title</h4>
 
                 <div class="email-input">
@@ -130,6 +154,8 @@
 
                 </div>
 
+
+                <!-- EMAIL -->
                 <h4>Email Address</h4>
 
                 <div class="email-input">
@@ -147,6 +173,8 @@
 
                 </div>
 
+
+                <!-- PASSWORD -->
                 <h4>Create Password</h4>
 
                 <div class="password-input">
@@ -173,6 +201,8 @@
 
                 </div>
 
+
+                <!-- CONFIRM PASSWORD -->
                 <h4>Confirm Password</h4>
 
                 <div class="password-input">
@@ -199,7 +229,9 @@
 
                 </div>
 
-                <button class="btn" id="submitBtn">
+
+                <!-- SUBMIT -->
+                <button type="submit" class="btn" id="submitBtn">
                     Continue to OTP Verification
                 </button>
 
@@ -209,7 +241,8 @@
 
     </div>
 
-    <script src="signup.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/signup.js"></script>
 
 </body>
 </html>

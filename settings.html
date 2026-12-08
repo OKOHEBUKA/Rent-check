@@ -14,7 +14,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   
     <link href="./css/output.css" rel="stylesheet">
-    <script src="dashboard.js" defer></script>
+    <script src="js/api.js"></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/settings.js" defer></script>
 </head>
 
 <body>
@@ -37,7 +40,7 @@
         <span class="sync-dot"></span>
         <div>
             <strong>Unified Sync Active</strong>
-            <span>Lagos &amp; Abuja Portfolios</span>
+            <span>Lagos &amp; Aubja Portfolios</span>
         </div>
     </div>
 
@@ -74,7 +77,7 @@
         <a href="maintenance.html" class="nav-item">
             <i class="ph ph-wrench"></i>
             <span class="nav-label">Maintenance</span>
-            <span class="chip chip-amber">4 Open</span>
+            <span class="chip chip-amber">2 Open</span>
         </a>
 
         <a href="notice.letters.html" class="nav-item">
@@ -124,31 +127,62 @@
                 <span class="estate-meta">(6 Estates • 42Units)</span>
                 <i class="ph ph-caret-down"></i>
             </summary>
-            <ul class="estate-menu">
-                <li>All properties</li>
-                <li>Admiralty Towers</li>
-                <li>Maitama Heights</li>
-                <li>Lekki Gardens Ph. 2</li>
-                <li>Ikeja GRA Court</li>
-                <li>Garki Grove, Abuja</li>
-                <li>Victoria Crest</li>
-            </ul>
+             <ul class="estate-menu">
+                    <li data-estate="all">All properties</li>
+                    <li data-estate="admiralty-towers">Admiralty Towers</li>
+                    <li data-estate="maitama-luxury-courts">Maitama Luxury Courts</li>
+                    <li data-estate="victoria-crest">Victoria Crest</li>
+                    <li data-estate="wuse-ii-terraces">Wuse II Terraces</li>
+                    <li data-estate="lekki-palm-court">Lekki Palm Court</li>
+                    <li data-estate="ikeja-gra-executive-villas">Ikeja GRA Executive Villas</li>
+                </ul>
         </details>
 
-        <label class="search">
-            <i class="ph ph-magnifying-glass"></i>
-            <input type="search" placeholder="Search tenant, unit, receipt....." autocomplete="off">
-        </label>
+        <div class="global-search">
+            <label class="search" for="propertySearch">
+                <i class="ph ph-magnifying-glass"></i>
+                <input type="search" id="propertySearch" placeholder="Search tenant, unit, receipt....." autocomplete="off">
+            </label>
+            <div class="search-results" id="globalSearchResults" role="listbox" aria-label="Search results" hidden></div>
+        </div>
 
-        <details class="bell">
+                  
+<!-- ===================== NOTIFICATION SYSTEM ===================== -->
+
+        <details class="bell" id="notificationBell">
+
             <summary class="icon-btn" aria-label="Notifications">
                 <i class="ph ph-bell"></i>
-                <span class="bell-badge">2</span>
+                <span class="bell-badge" id="notificationCount">0</span>
             </summary>
+
             <div class="bell-panel">
-                <p><i class="ph ph-clock"></i> Chinedu Okafor's rent is due in 3 days.</p>
-                <p><i class="ph ph-warning"></i> Borehole pump failure reported at Admiralty Towers.</p>
+
+                <div class="notification-header">
+                    <div>
+                        <h3>Notifications</h3>
+                        <p id="notificationSummary">You have no new notifications</p>
+                    </div>
+
+                    <button type="button" id="markAllRead">
+                        Mark all as read
+                    </button>
+                </div>
+
+                <div class="notification-list" id="notificationList">
+
+                    <!-- JavaScript will display notifications here -->
+
+                </div>
+
+                <div class="notification-footer">
+                    <button type="button" id="clearNotifications">
+                        Clear all notifications
+                    </button>
+                </div>
+
             </div>
+
         </details>
 
         <!-- These three buttons open the pop-up forms at the bottom of this file -->
@@ -157,10 +191,261 @@
         <button class="btn btn-outline" type="button" popovertarget="caretakerPop"><i class="ph ph-user-plus"></i> Add Caretaker</button>
     </header>
   
-<section>
+<section class="w-full min-w-0 px-5 pb-10 pt-8 md:px-8 font-sans">
 
+    <!-- PAGE HEADING -->
+    <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+            <h1 class="text-2xl font-semibold text-[#222D27] md:text-3xl">
+                Settings &amp; Account Controls
+            </h1>
+            <p class="mt-1.5 text-sm text-gray-600">
+                Landlord profile, NUBAN collection accounts, reminder triggers, and caretaker user management
+            </p>
+        </div>
+
+        <button
+            type="button"
+            popovertarget="caretakerPop"
+            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#173f35] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#155b4a]">
+            <i class="ph ph-plus"></i>
+            Assign Caretaker To Site
+        </button>
+    </div>
+
+    <!-- SETTINGS TABS -->
+    <div class="mb-6 flex flex-wrap items-center gap-2 border-b border-gray-300 pb-2" role="tablist" aria-label="Settings sections">
+        <button type="button" role="tab" data-settings-tab="profile" aria-selected="true"
+            class="rounded-md bg-white px-3.5 py-2 text-xs font-semibold tracking-wide text-gray-900 shadow-sm transition hover:bg-white">
+            Landlord Profile
+        </button>
+        <button type="button" role="tab" data-settings-tab="bank" aria-selected="false"
+            class="rounded-md px-3.5 py-2 text-xs tracking-wide text-gray-800 transition hover:bg-white">
+            Bank Account (NUBAN)
+        </button>
+        <button type="button" role="tab" data-settings-tab="reminders" aria-selected="false"
+            class="rounded-md px-3.5 py-2 text-xs tracking-wide text-gray-800 transition hover:bg-white">
+            Reminders Engine
+        </button>
+        <button type="button" role="tab" data-settings-tab="caretakers" aria-selected="false"
+            class="rounded-md px-3.5 py-2 text-xs tracking-wide text-gray-800 transition hover:bg-white">
+            Team &amp; Caretakers Sync
+        </button>
+        <button type="button" role="tab" data-settings-tab="session" aria-selected="false"
+            class="rounded-md px-3.5 py-2 text-xs tracking-wide text-[#ac0003] transition hover:bg-white">
+            Session/Sign Out
+        </button>
+    </div>
+
+    <!-- TAB 1: LANDLORD PROFILE -->
+    <div data-settings-panel="profile" class="rounded-xl border border-emerald-900/20 bg-white p-6 shadow-sm">
+        <h2 class="mb-5 text-xs font-semibold uppercase tracking-widest text-gray-800">
+            LANDLORD INFORMATIONS
+        </h2>
+
+        <form id="landlordProfileForm" class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <label class="flex flex-col gap-1.5 text-xs text-gray-600">
+                Full Legal Names:
+                <input type="text" id="profileFullName" required
+                    class="rounded bg-[#eaf2ec] px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-[#173f35]">
+            </label>
+
+            <label class="flex flex-col gap-1.5 text-xs text-gray-600">
+                Title:
+                <select id="profileTitle"
+                    class="rounded bg-[#eaf2ec] px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-[#173f35]">
+                    <option value="Chief">Chief</option>
+                    <option value="Mr">Mr</option>
+                    <option value="Mrs">Mrs</option>
+                    <option value="Dr">Dr</option>
+                    <option value="Engr">Engr</option>
+                    <option value="Alhaji">Alhaji</option>
+                </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5 text-xs text-gray-600">
+                Phone Number:
+                <input type="tel" id="profilePhone"
+                    class="rounded bg-[#eaf2ec] px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-[#173f35]">
+            </label>
+
+            <label class="flex flex-col gap-1.5 text-xs text-gray-600">
+                Portfolio Title:
+                <input type="text" id="profilePortfolio"
+                    class="rounded bg-[#eaf2ec] px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-[#173f35]">
+            </label>
+
+            <label class="flex flex-col gap-1.5 text-xs text-gray-600 md:col-span-2">
+                Email:
+                <input type="email" id="profileEmail"
+                    class="rounded bg-[#eaf2ec] px-4 py-3 text-sm text-gray-900 outline-none focus:ring-2 focus:ring-[#173f35]">
+            </label>
+
+            <div class="flex justify-end md:col-span-2">
+                <button type="submit"
+                    class="rounded bg-[#173f35] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#155b4a]">
+                    Save Details
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- TAB 2: BANK ACCOUNT (NUBAN) -->
+    <div data-settings-panel="bank" hidden class="rounded-xl border border-emerald-900/20 bg-white p-6 shadow-sm">
+        <h2 class="mb-5 text-lg font-medium text-black">
+            Rent Settlement Accounts (NUBAN)
+        </h2>
+
+        <div id="bankAccountList" class="space-y-3"></div>
+
+        <form id="addBankForm" class="mt-6 grid grid-cols-1 gap-3 border-t border-gray-200 pt-5 md:grid-cols-4">
+            <input type="text" id="newBankName" placeholder="Bank Name (e.g. Access Bank)" required
+                class="rounded border border-gray-300 px-3 py-2 text-xs">
+            <input type="text" id="newBankNumber" placeholder="10-digit NUBAN" maxlength="10" required
+                class="rounded border border-gray-300 px-3 py-2 text-xs">
+            <input type="text" id="newBankLabel" placeholder="Account Label / Estate"
+                class="rounded border border-gray-300 px-3 py-2 text-xs">
+            <button type="submit"
+                class="rounded bg-[#173f35] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#155b4a]">
+                Add NUBAN Account
+            </button>
+        </form>
+    </div>
+
+    <!-- TAB 3: REMINDERS ENGINE -->
+    <div data-settings-panel="reminders" hidden class="rounded-xl border border-emerald-900/20 bg-white p-6 shadow-sm">
+        <h2 class="mb-5 text-xl font-medium text-black">
+            Automated Reminders &amp; WhatsApp Triggers
+        </h2>
+
+        <form id="remindersEngineForm" class="space-y-4">
+            <label class="flex cursor-pointer items-center justify-between gap-4 rounded-md bg-[#eaf2ec] px-4 py-4">
+                <span class="text-sm font-medium text-black">
+                    Send automated WhatsApp reminder 14 days before rent due date
+                </span>
+                <input type="checkbox" id="reminder14Days" checked class="h-5 w-5 accent-[#20770d]">
+            </label>
+
+            <label class="flex cursor-pointer items-center justify-between gap-4 rounded-md bg-[#eaf2ec] px-4 py-4">
+                <span class="text-sm font-medium text-black">
+                    Notify landlord immediately when a caretaker logs a cash payment
+                </span>
+                <input type="checkbox" id="reminderCashNotify" checked class="h-5 w-5 accent-[#20770d]">
+            </label>
+
+            <button type="submit"
+                class="mt-2 rounded bg-[#173f35] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#155b4a]">
+                Save Changes
+            </button>
+        </form>
+    </div>
+
+    <!-- TAB 4: TEAM & CARETAKERS SYNC -->
+    <div data-settings-panel="caretakers" hidden class="rounded-xl border border-emerald-900/20 bg-white p-6 shadow-sm">
+        <h2 class="mb-5 text-lg font-medium text-black">
+            User Management Sync
+        </h2>
+
+        <div class="w-full overflow-x-auto">
+            <table class="w-full min-w-[760px] border-collapse text-left">
+                <thead>
+                    <tr class="border-b border-gray-300 text-xs font-medium uppercase tracking-wider text-[#495e4f]">
+                        <th class="px-4 py-3">Caretakers</th>
+                        <th class="px-4 py-3">Assigned Properties</th>
+                        <th class="px-4 py-3">Role</th>
+                        <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3">Permissions</th>
+                        <th class="px-4 py-3">Invite Links</th>
+                    </tr>
+                </thead>
+                <tbody id="settingsCaretakersBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TAB 5: SESSION / SIGN OUT -->
+    <div data-settings-panel="session" hidden class="max-w-lg rounded-xl border border-emerald-900/20 bg-white p-6 shadow-sm">
+        <button type="button" id="settingsSignOutBtn"
+            class="inline-flex items-center gap-2 rounded bg-[#ac0003] px-6 py-2 text-lg font-medium text-white transition hover:bg-red-800">
+            <i class="ph ph-sign-out"></i>
+            Sign Out
+        </button>
+
+        <p class="mt-4 text-sm text-gray-800">
+            You Are About To Sign Out of Your Property Portfolio
+        </p>
+    </div>
 
 </section>
+
+<!-- EDIT CARETAKER ACCESS & PERMISSIONS MODAL (matches Figma 127:865) -->
+<div id="editCaretakerPop" popover class="modal caretaker-modal" aria-labelledby="editCaretakerTitle">
+    <form class="modal-form caretaker-form" id="editCaretakerForm" action="#">
+        <input type="hidden" id="editCaretakerId">
+
+        <div class="modal-head caretaker-modal-head">
+            <div class="caretaker-modal-heading">
+                <span class="caretaker-modal-icon">
+                    <i class="ph ph-user-gear"></i>
+                </span>
+                <div class="caretakerhead">
+                    <h3 id="editCaretakerTitle">Edit Caretaker Access &amp; Permissions</h3>
+                    <p>Modify assigned properties, permissions, or access status</p>
+                </div>
+            </div>
+            <button type="button" class="modal-x" popovertarget="editCaretakerPop" popovertargetaction="hide" aria-label="Close">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+
+        <div class="rounded-lg bg-[#ecf1eb] p-3 text-sm" id="editCaretakerSummary"></div>
+
+        <label class="full-width" for="editCaretakerStatus">
+            Access Status
+            <select id="editCaretakerStatus">
+                <option value="Active">Active (Verified)</option>
+                <option value="Pending">Pending (Awaiting Verification)</option>
+                <option value="Suspended">Suspended</option>
+            </select>
+        </label>
+
+        <div>
+            <p class="mb-2 text-xs font-semibold text-gray-800">Assigned Properties</p>
+            <div id="editCaretakerProperties" class="grid grid-cols-1 gap-2 rounded-lg bg-[#ecf1eb] p-3 sm:grid-cols-2"></div>
+        </div>
+
+        <div class="caretaker-permissions">
+            <h4 class="caretaker-permission-heading">Permission Controls</h4>
+
+            <label class="caretaker-permission" for="editPermMaintenance">
+                <span class="caretaker-permission-text">
+                    <strong>Manage Maintenance</strong>
+                    <small>Log, triage, and update maintenance tickets on assigned estates</small>
+                </span>
+                <input type="checkbox" id="editPermMaintenance">
+                <span class="caretaker-toggle"></span>
+            </label>
+
+            <label class="caretaker-permission" for="editPermCash">
+                <span class="caretaker-permission-text">
+                    <strong>Record Cash Payments</strong>
+                    <small>Log cash payments on-site for landlord approval</small>
+                </span>
+                <input type="checkbox" id="editPermCash">
+                <span class="caretaker-toggle"></span>
+            </label>
+        </div>
+
+        <div class="caretaker-popup-actions">
+            <button type="button" class="caretaker-cancel" popovertarget="editCaretakerPop" popovertargetaction="hide">
+                Cancel
+            </button>
+            <button type="submit" class="caretaker-submit">
+                Save Changes
+            </button>
+        </div>
+    </form>
+</div>
 
 </main>
 
@@ -195,12 +480,29 @@
             Select Tenant
             <select name="tenant" required>
                 <option value="">Select a tenant</option>
-                <option value="tunde">Tunde Bakare (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="zainab">Zainab Musa (Maitama Heights • Suite 2A)</option>
-                <option value="emeka">Emeka Nwachukwu (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="funmilayo">Funmilayo Adeyinka (Ikeja GRA Court • Flat 3B)</option>
-                <option value="ibrahim">Ibrahim Danjuma (Garki Grove, Abuja • Duplex 5)</option>
-                <option value="chioma">Chioma Umeh (Admiralty Towers • Flat 2A)</option>
+                <option value="tenant-tunde-bakare">
+                    Tunde Bakare (Victoria Crest • Flat 3A)
+                </option>
+
+                <option value="tenant-zainab-musa">
+                    Zainab Musa (Wuse II Terraces • Unit 5)
+                </option>
+
+                <option value="tenant-emeka-nwachukwu">
+                    Emeka Nwachukwu (Lekki Palm Court • Flat B1)
+                </option>
+
+                <option value="tenant-chinedu-okafor">
+                    Chinedu Okafor (Admiralty Towers • Flat A2)
+                </option>
+
+                <option value="tenant-funmilayo-adeyinka">
+                    Funmilayo Adeyinka (Ikeja GRA Executive Villas • Flat 3B)
+                </option>
+
+                <option value="tenant-amina-abdullahi">
+                    Amina Abdullahi (Maitama Luxury Courts • Duplex 4)
+                </option>
             </select>
         </label>
 
@@ -702,7 +1004,7 @@
     class="tenant-onboard-pop"
     aria-labelledby="tenantOnboardTitle">
 
-    <form class="tenant-onboard-form" action="#">
+   <form class="tenant-onboard-form" id="tenantOnboardForm" action="#">
 
         <!-- POPUP HEADER -->
         <div class="tenant-onboard-header">
@@ -747,6 +1049,42 @@
                 <option value="Emeka Nwachukwu">
                 <option value="Chinedu Okafor">
             </datalist>
+        </div>
+
+        <!-- Tenancy Start Date -->
+        <div class="tenant-form-group">
+            <label for="tenancyStartDate">Tenancy Start Date</label>
+            <input
+                type="date"
+                id="tenancyStartDate"
+                name="tenancyStartDate"
+                required
+            >
+        </div>
+
+        <!-- Tenancy End Date -->
+        <div class="tenant-form-group">
+            <label for="tenancyEndDate">Tenancy End Date</label>
+            <input
+                type="date"
+                id="tenancyEndDate"
+                name="tenancyEndDate"
+                required
+            >
+        </div>
+
+        <!-- Annual Service Charge -->
+        <div class="tenant-form-group">
+            <label for="tenantServiceCharge">Annual Service Charge (₦)</label>
+            <input
+                type="number"
+                id="tenantServiceCharge"
+                name="serviceCharge"
+                min="0"
+                step="0.01"
+                placeholder="Enter service charge"
+                value="0"
+            >
         </div>
 
         <!-- RENT AND UNIT -->
@@ -822,14 +1160,13 @@
                 Cancel
             </button>
 
-            <button type="button" class="tenant-submit-btn">
+            <button type="submit" class="tenant-submit-btn">
                 Onboard
             </button>
         </div>
 
     </form>
 </div>
-
 
 </body>
 </html>

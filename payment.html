@@ -15,9 +15,11 @@
     
    
      <link href="./css/output.css" rel="stylesheet">
-     
-
- <script src="dashboard.js" defer></script>
+    
+     <script src="js/api.js"></script>
+     <script src="js/data.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/payment.js" defer></script>
 </head>
 
 <body>
@@ -41,7 +43,7 @@
         <span class="sync-dot"></span>
         <div>
             <strong>Unified Sync Active</strong>
-            <span>Lagos &amp; Abuja Portfolios</span>
+            <span>Lagos &amp; Aubja Portfolios</span>
         </div>
     </div>
 
@@ -78,7 +80,7 @@
         <a href="maintenance.html" class="nav-item">
             <i class="ph ph-wrench"></i>
             <span class="nav-label">Maintenance</span>
-            <span class="chip chip-amber">4 Open</span>
+            <span class="chip chip-amber">2 Open</span>
         </a>
 
         <a href="notice.letters.html" class="nav-item">
@@ -131,15 +133,14 @@
                     <span class="estate-meta">(6 Estates • 42 Units)</span>
                     <i class="ph ph-caret-down"></i>
                 </summary>
-
                 <ul class="estate-menu">
-                    <li>All properties</li>
-                    <li>Admiralty Towers</li>
-                    <li>Maitama Luxury Courts</li>
-                    <li>Victoria Crest</li>
-                    <li>Wuse II Terraces</li>
-                    <li>Lekki Palm Court</li>
-                    <li>Ikeja GRA Executive Villas</li>
+                    <li data-estate="all">All properties</li>
+                    <li data-estate="admiralty-towers">Admiralty Towers</li>
+                    <li data-estate="maitama-luxury-courts">Maitama Luxury Courts</li>
+                    <li data-estate="victoria-crest">Victoria Crest</li>
+                    <li data-estate="wuse-ii-terraces">Wuse II Terraces</li>
+                    <li data-estate="lekki-palm-court">Lekki Palm Court</li>
+                    <li data-estate="ikeja-gra-executive-villas">Ikeja GRA Executive Villas</li>
                 </ul>
             </details>
 
@@ -152,24 +153,44 @@
                     autocomplete="off">
             </label>
 
-            <details class="bell">
-                <summary class="icon-btn" aria-label="Notifications">
-                    <i class="ph ph-bell"></i>
-                    <span class="bell-badge">2</span>
-                </summary>
+                     
+<!-- ===================== NOTIFICATION SYSTEM ===================== -->
 
-                <div class="bell-panel">
-                    <p>
-                        <i class="ph ph-clock"></i>
-                        Chinedu Okafor's rent is due in 3 days.
-                    </p>
+        <details class="bell" id="notificationBell">
 
-                    <p>
-                        <i class="ph ph-warning"></i>
-                        Borehole pump failure reported at Admiralty Towers.
-                    </p>
+            <summary class="icon-btn" aria-label="Notifications">
+                <i class="ph ph-bell"></i>
+                <span class="bell-badge" id="notificationCount">0</span>
+            </summary>
+
+            <div class="bell-panel">
+
+                <div class="notification-header">
+                    <div>
+                        <h3>Notifications</h3>
+                        <p id="notificationSummary">You have no new notifications</p>
+                    </div>
+
+                    <button type="button" id="markAllRead">
+                        Mark all as read
+                    </button>
                 </div>
-            </details>
+
+                <div class="notification-list" id="notificationList">
+
+                    <!-- JavaScript will display notifications here -->
+
+                </div>
+
+                <div class="notification-footer">
+                    <button type="button" id="clearNotifications">
+                        Clear all notifications
+                    </button>
+                </div>
+
+            </div>
+
+        </details>
 
           <!-- TOPBAR POPUP BUTTONS -->
 
@@ -235,241 +256,167 @@
 
 
             <!-- TABLE -->
-            <div class="w-full min-w-0">
+                        
+                <div class="w-full min-w-0">
 
-                <table class="w-full table-fixed border-collapse text-left text-[10px] text-[#526158]">
+                    <table class="w-full table-fixed border-collapse text-left text-[10px] text-[#526158]">
 
-                    <thead class="hidden md:table-header-group">
-                        <tr class="border-b border-[#e5ebe7]">
+                        <thead class="hidden md:table-header-group">
+                            <tr class="border-b border-[#e5ebe7]">
+                                <th class="w-[12%] px-1.5 py-3 font-medium text-[#65746b]">Receipt ID</th>
+                                <th class="w-[15%] px-1.5 py-3 font-medium text-[#65746b]">Tenant Name</th>
+                                <th class="w-[19%] px-1.5 py-3 font-medium text-[#65746b]">Estate &amp; Unit</th>
+                                <th class="w-[12%] px-1.5 py-3 font-medium text-[#65746b]">Amount (₦)</th>
+                                <th class="w-[17%] px-1.5 py-3 font-medium text-[#65746b]">Channel / Date</th>
+                                <th class="w-[10%] px-1.5 py-3 font-medium text-[#65746b]">Status</th>
+                                <th class="w-[15%] px-1.5 py-3 font-medium text-[#65746b]">View File</th>
+                            </tr>
+                        </thead>
 
-                            <th class="w-[12%] px-1.5 py-3 font-medium text-[#65746b]">
-                                Receipt ID
-                            </th>
+                        <tbody id="paymentRecordsBody" class="block w-full md:table-row-group">
 
-                            <th class="w-[15%] px-1.5 py-3 font-medium text-[#65746b]">
-                                Tenant Name
-                            </th>
+                            <!-- PAYMENT 1 -->
+                            <tr class="grid grid-cols-2 gap-4 border-b border-[#e5ebe7] py-4 md:table-row md:border-b md:py-0" data-receipt-id="RC-2026-089">
 
-                            <th class="w-[19%] px-1.5 py-3 font-medium text-[#65746b]">
-                                Estate &amp; Unit
-                            </th>
+                                <td data-label="Receipt ID" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="whitespace-nowrap font-medium">RC-2026-089</span>
+                                </td>
 
-                            <th class="w-[12%] px-1.5 py-3 font-medium text-[#65746b]">
-                                Amount (₦)
-                            </th>
+                                <td data-label="Tenant Name" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="font-semibold text-[#263b30]">Tunde Bakare</span>
+                                </td>
 
-                            <th class="w-[17%] px-1.5 py-3 font-medium text-[#65746b]">
-                                Channel / Date
-                            </th>
+                                <td data-label="Estate & Unit" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    Wuse II Terraces • Unit 5
+                                </td>
 
-                            <th class="w-[10%] px-1.5 py-3 font-medium text-[#65746b]">
-                                Status
-                            </th>
+                                <td data-label="Amount (₦)" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="whitespace-nowrap font-bold text-[#263b30]">₦3,200,000</span>
+                                </td>
 
-                            <th class="w-[15%] px-1.5 py-3 font-medium text-[#65746b]">
-                                View File
-                            </th>
+                                <td data-label="Channel / Date" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="block">18 Nov 2026</span>
+                                    <small class="block text-[9px] text-[#849188]">GTBank NIP Transfer</small>
+                                </td>
 
-                        </tr>
-                    </thead>
+                                <td data-label="Status" class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="rounded-full bg-[#d9f4e2] px-2.5 py-1 text-[9px] font-semibold text-[#168044]">Paid</span>
+                                </td>
 
+                                <td data-label="View File" class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <button type="button" class="text-left text-[9px] font-semibold text-[#263b30] underline" data-payment-action="pdf">PDF Receipt</button>
+                                </td>
 
-                    <tbody class="block w-full md:table-row-group">
+                            </tr>
 
-                        <!-- PAYMENT 1 -->
-                        <tr class="grid grid-cols-2 gap-4 border-b border-[#e5ebe7] py-4 md:table-row md:border-b md:py-0">
+                            <!-- PAYMENT 2 -->
+                            <tr class="grid grid-cols-2 gap-4 border-b border-[#e5ebe7] py-4 md:table-row md:border-b md:py-0" data-receipt-id="RC-2026-090">
 
-                            <td data-label="Receipt ID"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="whitespace-nowrap font-medium">
-                                    RC-2026-089
-                                </span>
-                            </td>
+                                <td data-label="Receipt ID" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="whitespace-nowrap font-medium">RC-2026-090</span>
+                                </td>
 
-                            <td data-label="Tenant Name"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="font-semibold text-[#263b30]">
-                                    Tunde Bakare
-                                </span>
-                            </td>
+                                <td data-label="Tenant Name" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="font-semibold text-[#263b30]">Zainab Musa</span>
+                                </td>
 
-                            <td data-label="Estate & Unit"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                Wuse II Terraces • Unit 5
-                            </td>
+                                <td data-label="Estate & Unit" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    Lekki Palm Court • Flat B1
+                                </td>
 
-                            <td data-label="Amount (₦)"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="whitespace-nowrap font-bold text-[#263b30]">
-                                    ₦3,200,000
-                                </span>
-                            </td>
+                                <td data-label="Amount (₦)" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="whitespace-nowrap font-bold text-[#263b30]">₦2,800,000</span>
+                                </td>
 
-                            <td data-label="Channel / Date"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span>18 Nov 2026</span>
-                                <small class="text-[9px] text-[#849188]">
-                                    GTBank NIP Transfer
-                                </small>
-                            </td>
+                                <td data-label="Channel / Date" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="block">18 Nov 2026</span>
+                                    <small class="block text-[9px] text-[#849188]">GTBank NIP Transfer</small>
+                                </td>
 
-                            <td data-label="Status"
-                                class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="rounded-full bg-[#d9f4e2] px-2.5 py-1 text-[9px] font-semibold text-[#168044]">
-                                    Paid
-                                </span>
-                            </td>
+                                <td data-label="Status" class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="rounded-full bg-[#d9f4e2] px-2.5 py-1 text-[9px] font-semibold text-[#168044]">Paid</span>
+                                </td>
 
-                            <td data-label="View File"
-                                class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <button type="button"
-                                    class="text-left text-[9px] font-semibold text-[#263b30] underline">
-                                    PDF Receipt
-                                </button>
-                            </td>
+                                <td data-label="View File" class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <button type="button" class="rounded-md bg-[#155b4a] px-2.5 py-2 text-[9px] font-semibold text-white" data-payment-action="verify">Verify Payment</button>
+                                </td>
 
-                        </tr>
+                            </tr>
 
+                            <!-- PAYMENT 3 -->
+                            <tr class="grid grid-cols-2 gap-4 border-b border-[#e5ebe7] py-4 md:table-row md:border-b md:py-0" data-receipt-id="RC-2026-084">
 
-                        <!-- PAYMENT 2 -->
-                        <tr class="grid grid-cols-2 gap-4 border-b border-[#e5ebe7] py-4 md:table-row md:border-b md:py-0">
+                                <td data-label="Receipt ID" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="whitespace-nowrap font-medium">RC-2026-084</span>
+                                </td>
 
-                            <td data-label="Receipt ID"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="whitespace-nowrap font-medium">RC-2026-090</span>
-                            </td>
+                                <td data-label="Tenant Name" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="font-semibold text-[#263b30]">Emeka Nwachukwu</span>
+                                </td>
 
-                            <td data-label="Tenant Name"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="font-semibold text-[#263b30]">Zainab Musa</span>
-                            </td>
+                                <td data-label="Estate & Unit" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    Ikeja GRA Villas • Flat 3B
+                                </td>
 
-                            <td data-label="Estate & Unit"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                Lekki Palm Court • Flat B1
-                            </td>
+                                <td data-label="Amount (₦)" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="whitespace-nowrap font-bold text-[#263b30]">₦2,250,000</span>
+                                </td>
 
-                            <td data-label="Amount (₦)"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="whitespace-nowrap font-bold text-[#263b30]">₦2,800,000</span>
-                            </td>
+                                <td data-label="Channel / Date" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="block">18 Nov 2026</span>
+                                    <small class="block text-[9px] text-[#849188]">GTBank NIP Transfer</small>
+                                </td>
 
-                            <td data-label="Channel / Date"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span>18 Nov 2026</span>
-                                <small class="text-[9px] text-[#849188]">GTBank NIP Transfer</small>
-                            </td>
+                                <td data-label="Status" class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="rounded-full bg-[#fbe1e1] px-2.5 py-1 text-[9px] font-semibold text-[#b42323]">Overdue</span>
+                                </td>
 
-                            <td data-label="Status"
-                                class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="rounded-full bg-[#d9f4e2] px-2.5 py-1 text-[9px] font-semibold text-[#168044]">Paid</span>
-                            </td>
+                                <td data-label="View File" class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <button type="button" class="rounded-md bg-[#bd1717] px-2.5 py-2 text-[9px] font-semibold text-white" data-payment-action="demand">Demand Arrears</button>
+                                </td>
 
-                            <td data-label="View File"
-                                class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <button type="button"
-                                    class="rounded-md bg-[#155b4a] px-2.5 py-2 text-[9px] font-semibold text-white">
-                                    Verify Payment
-                                </button>
-                            </td>
+                            </tr>
 
-                        </tr>
+                            <!-- PAYMENT 4 -->
+                            <tr class="grid grid-cols-2 gap-4 py-4 md:table-row md:py-0" data-receipt-id="RC-2026-081">
 
+                                <td data-label="Receipt ID" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="whitespace-nowrap font-medium">RC-2026-081</span>
+                                </td>
 
-                        <!-- PAYMENT 3 -->
-                        <tr class="grid grid-cols-2 gap-4 border-b border-[#e5ebe7] py-4 md:table-row md:border-b md:py-0">
+                                <td data-label="Tenant Name" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="font-semibold text-[#263b30]">Funmilayo Adeyinka</span>
+                                </td>
 
-                            <td data-label="Receipt ID"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="whitespace-nowrap font-medium">RC-2026-084</span>
-                            </td>
+                                <td data-label="Estate & Unit" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    Funmilayo Adeyinka
+                                </td>
 
-                            <td data-label="Tenant Name"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="font-semibold text-[#263b30]">Emeka Nwachukwu</span>
-                            </td>
+                                <td data-label="Amount (₦)" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="whitespace-nowrap font-bold text-[#263b30]">₦2,100,000</span>
+                                </td>
 
-                            <td data-label="Estate & Unit"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                Ikeja GRA Villas • Flat 3B
-                            </td>
+                                <td data-label="Channel / Date" class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="block">18 Nov 2026</span>
+                                    <small class="block text-[9px] text-[#849188]">GTBank NIP Transfer</small>
+                                </td>
 
-                            <td data-label="Amount (₦)"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="whitespace-nowrap font-bold text-[#263b30]">₦2,250,000</span>
-                            </td>
+                                <td data-label="Status" class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <span class="rounded-full bg-[#fbe1e1] px-2.5 py-1 text-[9px] font-semibold text-[#b42323]">Overdue</span>
+                                </td>
 
-                            <td data-label="Channel / Date"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span>18 Nov 2026</span>
-                                <small class="text-[9px] text-[#849188]">GTBank NIP Transfer</small>
-                            </td>
+                                <td data-label="View File" class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
+                                    <button type="button" class="rounded-md bg-[#bd1717] px-2.5 py-2 text-[9px] font-semibold text-white" data-payment-action="demand">Demand Arrears</button>
+                                </td>
 
-                            <td data-label="Status"
-                                class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="rounded-full bg-[#fbe1e1] px-2.5 py-1 text-[9px] font-semibold text-[#b42323]">Overdue</span>
-                            </td>
+                            </tr>
 
-                            <td data-label="View File"
-                                class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <button type="button"
-                                    class="rounded-md bg-[#bd1717] px-2.5 py-2 text-[9px] font-semibold text-white">
-                                    Demand Arrears
-                                </button>
-                            </td>
+                        </tbody>
 
-                        </tr>
+                    </table>
 
+                </div>
 
-                        <!-- PAYMENT 4 -->
-                        <tr class="grid grid-cols-2 gap-4 py-4 md:table-row md:py-0">
-
-                            <td data-label="Receipt ID"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="whitespace-nowrap font-medium">RC-2026-081</span>
-                            </td>
-
-                            <td data-label="Tenant Name"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="font-semibold text-[#263b30]">Funmilayo Adeyinka</span>
-                            </td>
-
-                            <td data-label="Estate & Unit"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                Funmilayo Adeyinka
-                            </td>
-
-                            <td data-label="Amount (₦)"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="whitespace-nowrap font-bold text-[#263b30]">₦2,100,000</span>
-                            </td>
-
-                            <td data-label="Channel / Date"
-                                class="flex min-w-0 flex-col gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span>18 Nov 2026</span>
-                                <small class="text-[9px] text-[#849188]">GTBank NIP Transfer</small>
-                            </td>
-
-                            <td data-label="Status"
-                                class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <span class="rounded-full bg-[#fbe1e1] px-2.5 py-1 text-[9px] font-semibold text-[#b42323]">Overdue</span>
-                            </td>
-
-                            <td data-label="View File"
-                                class="flex min-w-0 flex-col items-start gap-1.5 px-1.5 md:table-cell md:py-4 before:content-[attr(data-label)] before:text-[10px] before:font-medium before:text-[#849188] md:before:hidden">
-                                <button type="button"
-                                    class="rounded-md bg-[#bd1717] px-2.5 py-2 text-[9px] font-semibold text-white">
-                                    Demand Arrears
-                                </button>
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
         </div>
 
     </section>
@@ -508,12 +455,29 @@
             Select Tenant
             <select name="tenant" required>
                 <option value="">Select a tenant</option>
-                <option value="tunde">Tunde Bakare (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="zainab">Zainab Musa (Maitama Heights • Suite 2A)</option>
-                <option value="emeka">Emeka Nwachukwu (Lekki Gardens Ph. 2 • Unit B4)</option>
-                <option value="funmilayo">Funmilayo Adeyinka (Ikeja GRA Court • Flat 3B)</option>
-                <option value="ibrahim">Ibrahim Danjuma (Garki Grove, Abuja • Duplex 5)</option>
-                <option value="chioma">Chioma Umeh (Admiralty Towers • Flat 2A)</option>
+                <option value="tenant-tunde-bakare">
+                    Tunde Bakare (Victoria Crest • Flat 3A)
+                </option>
+
+                <option value="tenant-zainab-musa">
+                    Zainab Musa (Wuse II Terraces • Unit 5)
+                </option>
+
+                <option value="tenant-emeka-nwachukwu">
+                    Emeka Nwachukwu (Lekki Palm Court • Flat B1)
+                </option>
+
+                <option value="tenant-chinedu-okafor">
+                    Chinedu Okafor (Admiralty Towers • Flat A2)
+                </option>
+
+                <option value="tenant-funmilayo-adeyinka">
+                    Funmilayo Adeyinka (Ikeja GRA Executive Villas • Flat 3B)
+                </option>
+
+                <option value="tenant-amina-abdullahi">
+                    Amina Abdullahi (Maitama Luxury Courts • Duplex 4)
+                </option>
             </select>
         </label>
 
@@ -1015,7 +979,7 @@
     class="tenant-onboard-pop"
     aria-labelledby="tenantOnboardTitle">
 
-    <form class="tenant-onboard-form" action="#">
+   <form class="tenant-onboard-form" id="tenantOnboardForm" action="#">
 
         <!-- POPUP HEADER -->
         <div class="tenant-onboard-header">
@@ -1060,6 +1024,42 @@
                 <option value="Emeka Nwachukwu">
                 <option value="Chinedu Okafor">
             </datalist>
+        </div>
+
+        <!-- Tenancy Start Date -->
+        <div class="tenant-form-group">
+            <label for="tenancyStartDate">Tenancy Start Date</label>
+            <input
+                type="date"
+                id="tenancyStartDate"
+                name="tenancyStartDate"
+                required
+            >
+        </div>
+
+        <!-- Tenancy End Date -->
+        <div class="tenant-form-group">
+            <label for="tenancyEndDate">Tenancy End Date</label>
+            <input
+                type="date"
+                id="tenancyEndDate"
+                name="tenancyEndDate"
+                required
+            >
+        </div>
+
+        <!-- Annual Service Charge -->
+        <div class="tenant-form-group">
+            <label for="tenantServiceCharge">Annual Service Charge (₦)</label>
+            <input
+                type="number"
+                id="tenantServiceCharge"
+                name="serviceCharge"
+                min="0"
+                step="0.01"
+                placeholder="Enter service charge"
+                value="0"
+            >
         </div>
 
         <!-- RENT AND UNIT -->
@@ -1135,14 +1135,13 @@
                 Cancel
             </button>
 
-            <button type="button" class="tenant-submit-btn">
+            <button type="submit" class="tenant-submit-btn">
                 Onboard
             </button>
         </div>
 
     </form>
 </div>
-
 
 </body>
 </html>
